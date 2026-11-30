@@ -1,0 +1,25 @@
+# Secrets and credentials
+.env
+*.env
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+
+# Audit run logs (append-only, local only — never committed)
+runs/
+
+# OS / editors
+.DS_Store
+.vscode/
+.idea/

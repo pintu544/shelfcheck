@@ -1,0 +1,5 @@
+# ShelfCheck robot loop — Python 3.10+
+# Versions are pinned in Slice 2, once the loop runs against the live SDK.
+cyberwave
+fastapi
+uvicorn[standard]
