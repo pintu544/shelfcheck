@@ -27,13 +27,19 @@ every readback exactly matched the commanded pose.
 Joint names are `_1`..`_6` (positional: `_1` shoulder pan, `_2` shoulder
 lift, `_3` elbow flex, `_4` wrist flex, `_5` wrist roll, `_6` gripper).
 
-## No visual — stated plainly
+## Visual evidence — H-1 closed 1 Dec 2026
 
-There is **no screenshot or clip** from this run. The sim runs in the
-cloud Playground and this VM has no way to capture its 3D view; nothing
-was staged or faked. The movement evidence is the live joint telemetry
-above. A visual can be captured from the Playground web view:
-https://cyberwave.com/pintus-workspace/envs/quickstart-environment
+Pintu captured the arm in the Playground web view from his phone and
+sent the shots at 08:13:59 and 08:14:12 IST 1 Dec 2026; both are filed
+here:
+
+- [`slice1-playground-arm-1.jpg`](slice1-playground-arm-1.jpg)
+- [`slice1-playground-arm-2.jpg`](slice1-playground-arm-2.jpg)
+
+Both show the SO-101 in the Quickstart Environment with the arm extended
+(REACH pose). Stated plainly: the two frames are near-identical, so they
+evidence the arm rendered and posed in the sim — the *movement* itself is
+evidenced by the live joint telemetry above, not by a before/after pair.
 
 ## VM workarounds (all in `robot/first_loop.py`, documented in-code)
 
