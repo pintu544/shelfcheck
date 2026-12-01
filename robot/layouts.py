@@ -11,7 +11,8 @@ The Layout contract (canonical; see fixtures/layouts/README.md):
         "zonesPerLevel": ["left", "centre", "right"],
         "width_m": 3.04,                        # shelf frame: x 0..width_m
         "depth_m": 0.5,                         # shelf frame: y 0..depth_m
-        "level_z_m": {"1": 0.42, "2": 1.02}     # carton centre height per level
+        "level_z_m": {"1": 0.42, "2": 1.02}     # carton BOTTOM height per level
+                                                 # (= shelf board top)
       },
       "skus": [
         {"sku": "SKU-A", "label": "Small carton", "size_class": "small",
@@ -52,8 +53,24 @@ LAYOUTS_DIR = os.path.join(REPO_ROOT, "fixtures", "layouts")
 # builder cannot drift apart; fixtures may override width/depth/levels).
 DEFAULT_WIDTH_M = 3.04
 DEFAULT_DEPTH_M = 0.5
-MIN_CARTON_SPACING_M = 0.28  # centre-to-centre, same level
+MIN_CLEARANCE_M = 0.01  # extra gap between neighbouring carton walls
 SIZE_CLASSES = ("small", "medium", "large")
+
+# Native carton dimensions in metres, measured from the catalog assets
+# (open-carton-box: URDF collision boxes 0.32 x 0.23 x 0.13, origin at the
+# centre of the outer bottom face; generic-box: catalog description
+# 42 x 32 x 26 cm). Width is along the shelf (x); depth is shelf depth (y).
+ASSET_DIMS_M = {
+    "cyberwave/open-carton-box": {"width": 0.32, "depth": 0.23, "height": 0.13},
+    "cyberwave/generic-box": {"width": 0.42, "depth": 0.32, "height": 0.26},
+}
+
+
+def carton_dims_m(sku_def: dict) -> dict:
+    """World dimensions of one carton of this SKU (asset size x scale)."""
+    dims = ASSET_DIMS_M.get(sku_def.get("asset", ""), {})
+    scale = float(sku_def.get("scale", 1.0))
+    return {k: v * scale for k, v in dims.items()}
 
 
 def zone_for_x(x: float, width_m: float, zones: list) -> str:
@@ -188,15 +205,37 @@ def validate_layout(data: dict, path: str = "<layout>") -> list:
         if sku not in sku_defs:
             err(f"placed sku '{sku}' has no entry in skus")
 
-    # Spacing guard: no two cartons on the same level closer than the min.
+    # Spacing guard: neighbouring cartons on the same level must not
+    # interpenetrate — the required centre gap is (w1+w2)/2 + clearance,
+    # with widths from the asset dims x scale. Also, every carton must
+    # fit on the shelf (no overhang) and under the shelf top.
+    shelf_h = float(shelf.get("height_m", 1.30))
     for level, group in by_level.items():
-        for i, a in enumerate(group):
-            for b in group[i + 1:]:
-                dx = float(a["x"]) - float(b["x"])
-                dy = float(a["y"]) - float(b["y"])
-                if (dx * dx + dy * dy) ** 0.5 < MIN_CARTON_SPACING_M:
-                    err(f"cartons {a['id']} and {b['id']} (level {level}) "
-                        f"are closer than {MIN_CARTON_SPACING_M} m")
+        ordered = sorted(group, key=lambda c: float(c["x"]))
+        for a, b in zip(ordered, ordered[1:]):
+            wa = carton_dims_m(sku_defs[a["sku"]]).get("width")
+            wb = carton_dims_m(sku_defs[b["sku"]]).get("width")
+            if wa is None or wb is None:
+                continue
+            need = (wa + wb) / 2.0 + MIN_CLEARANCE_M
+            got = float(b["x"]) - float(a["x"])
+            if got < need - 1e-9:  # epsilon: float noise, not a real gap
+                err(f"cartons {a['id']} and {b['id']} (level {level}) "
+                    f"are {got:.3f} m apart centre-to-centre but need "
+                    f"{need:.3f} m (widths {wa:.2f} + {wb:.2f})")
+        for c in group:
+            dims = carton_dims_m(sku_defs[c["sku"]])
+            w, d = dims.get("width"), dims.get("depth")
+            h = dims.get("height")
+            if w is not None and not (w / 2.0 <= float(c["x"]) <= width_m - w / 2.0):
+                err(f"carton {c['id']}: overhangs the shelf edge in x")
+            if d is not None and not (d / 2.0 <= float(c["y"]) <= depth_m - d / 2.0):
+                err(f"carton {c['id']}: overhangs the shelf edge in y")
+            if h is not None:
+                z = level_z.get(str(level), level_z.get(level))
+                if z is not None and float(z) + h > shelf_h:
+                    err(f"carton {c['id']}: top at {float(z) + h:.2f} m "
+                        f"exceeds shelf top {shelf_h} m")
 
     return errors
 

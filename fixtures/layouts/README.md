@@ -12,9 +12,10 @@ list — ground truth is exact by construction.
 - `name`, `description` — human-readable; the description notes the
   layout's difficulty (spacing, SKU spread).
 - `shelf` — `levels` (2), `zonesPerLevel` (`left`, `centre`, `right`),
-  `width_m` (3.04), `depth_m` (0.5), `level_z_m` (carton centre height
-  per level: L1 0.42 m, L2 1.02 m — as observed in the assistant-built
-  scratch scene, T-2.1).
+  `width_m` (3.04), `depth_m` (0.5), `height_m` (1.30),
+  `level_z_m` (carton **bottom** height per level — the shelf board top:
+  L1 0.42 m, L2 1.02 m, as measured in the assistant-built scratch
+  scene, T-2.1).
 - `skus[]` — `sku`, `label`, `size_class` (`small`/`medium`/`large`),
   `asset` (catalog id), `scale` (per-axis factor on the asset),
   `expectedQty`.
@@ -31,23 +32,29 @@ list — ground truth is exact by construction.
   with itself).
 - `zone` must equal the zone derived from `x` (thirds of the width) —
   the count loop assigns a detection's zone from its bbox the same way.
-- Same-level cartons ≥ 0.28 m apart centre-to-centre (no overlaps in
-  the sim).
+- Same-level cartons must not interpenetrate: the required centre gap
+  is (width₁ + width₂) / 2 + 0.01 m, with widths from the asset's native
+  size × the SKU scale (open carton 0.32 m, generic box 0.42 m —
+  `robot/layouts.py` `ASSET_DIMS_M`). Cartons must fit on the shelf
+  (no overhang in x/y) and under the shelf top (1.30 m).
 
 ## The five layouts
 
 | Layout | Cartons | SKUs | Notes |
 |---|---|---|---|
 | aisle-3-shelf-a | 12 | 3 | Sparse baseline, wide spacing |
-| aisle-3-shelf-b | 18 | 3 | Dense; level 2 holds 10 cartons at 0.30 m spacing |
+| aisle-3-shelf-b | 18 | 3 | Dense; level 2 holds 10 cartons (width-aware spacing) |
 | aisle-3-shelf-c | 15 | 4 | Introduces the flaps-out box (SKU-D) |
 | aisle-4-shelf-a | 16 | 5 | All three sizes + both box assets |
 | aisle-5-shelf-a | 14 | 6 | Widest SKU spread, fewest per SKU |
 
-SKU visuals: SKU-A/B/C are the open carton box at scales 0.85 / 1.0 /
-1.25 (small / medium / large); SKU-D/E/F are the generic box (flaps
-out) at the same three scales. Two SKUs never share asset + scale, so
-every SKU looks different in the sim.
+SKU visuals: SKU-A/B/C are the open carton box at scales 0.75 / 0.9 /
+1.05 (small / medium / large); SKU-D/E/F are the generic box (flaps
+out) at scales 0.6 / 0.7 / 0.85. Two SKUs never share asset + scale, so
+every SKU looks different in the sim. Scales were set from the measured
+asset sizes (open carton 32 × 23 × 13 cm; generic box 42 × 32 × 26 cm)
+so the widest neighbours still fit the 3.04 m shelf — see
+`docs/slice2-layouts.md`.
 
 ## History note
 

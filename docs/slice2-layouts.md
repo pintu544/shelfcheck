@@ -38,13 +38,13 @@ only the field shapes moved to what the builder needs.
 | Layout | Cartons | SKUs | Notes |
 |---|---|---|---|
 | aisle-3-shelf-a | 12 | 3 | Sparse baseline |
-| aisle-3-shelf-b | 18 | 3 | Dense; L2 holds 10 cartons at 0.30 m spacing |
+| aisle-3-shelf-b | 18 | 3 | Dense; L2 holds 10 cartons (width-aware spacing) |
 | aisle-3-shelf-c | 15 | 4 | Introduces the flaps-out box (SKU-D) |
 | aisle-4-shelf-a | 16 | 5 | All sizes + both box assets |
 | aisle-5-shelf-a | 14 | 6 | Widest SKU spread |
 
-SKU visuals: A/B/C = open carton box at scales 0.85 / 1.0 / 1.25;
-D/E/F = generic box (flaps out) at the same scales. No two SKUs share
+SKU visuals: A/B/C = open carton box at scales 0.75 / 0.9 / 1.05;
+D/E/F = generic box (flaps out) at scales 0.6 / 0.7 / 0.85. No two SKUs share
 asset + scale.
 
 ## Changes to the scaffold fixture
@@ -62,10 +62,17 @@ A corrupted copy (wrong zone + two cartons 0.01 m apart) fails as
 expected: zone mismatch and the 0.28 m spacing violation are both
 reported, exit 1. The validator is not a rubber stamp.
 
-## Open risk for T-2.3
+## Open risk for T-2.3 — CLOSED 1 Dec 2026 (asset sizes measured)
 
-The 0.30 m spacing on shelf-b level 2 assumes the carton assets are
-≤ ~0.30 m wide at scale 1.0. The asset AABB is not in the catalog data
-I have; the scene build (T-2.3) must measure the placed twins and, if
-they overlap, widen the spacing (fixture update with a note) rather
-than ship interpenetrating cartons.
+The 0.30 m spacing on shelf-b level 2 assumed the carton assets are
+≤ ~0.30 m wide at scale 1.0. Measured from the catalog assets
+(open-carton-box URDF: 32 × 23 × 13 cm, origin at the bottom face;
+generic-box catalog description: 42 × 32 × 26 cm): at the original
+scales (0.85/1.0/1.25) the widest cartons are 0.40 m (open) and
+0.525 m (generic) — the fixtures **would have interpenetrated**.
+Fixed before any scene build: scales are now 0.75/0.9/1.05 (open) and
+0.6/0.7/0.85 (generic); placement is computed from widths
+(`robot/layouts.py` `carton_dims_m`, width-aware spacing check with
+0.01 m clearance + overhang/top checks). All 5 layouts re-validated
+PASS. The shelf-b level-2 row (10 cartons) fits with ≥ 0.015 m
+clearance per gap.
