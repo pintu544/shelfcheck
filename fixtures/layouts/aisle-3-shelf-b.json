@@ -1,1 +1,191 @@
-{"cartons":[{"id":"C-001","level":1,"sku":"SKU-A","x":0.15,"y":0.25,"zone":"left"},{"id":"C-002","level":1,"sku":"SKU-A","x":0.45,"y":0.25,"zone":"left"},{"id":"C-003","level":1,"sku":"SKU-A","x":0.3,"y":0.3,"zone":"centre"},{"id":"C-004","level":1,"sku":"SKU-A","x":0.6,"y":0.3,"zone":"centre"},{"id":"C-005","level":1,"sku":"SKU-A","x":0.25,"y":0.25,"zone":"right"},{"id":"C-006","level":1,"sku":"SKU-B","x":0.55,"y":0.35,"zone":"right"},{"id":"C-007","level":1,"sku":"SKU-B","x":0.8,"y":0.35,"zone":"right"},{"id":"C-008","level":1,"sku":"SKU-C","x":0.85,"y":0.45,"zone":"centre"},{"id":"C-009","level":2,"sku":"SKU-A","x":0.2,"y":0.25,"zone":"left"},{"id":"C-010","level":2,"sku":"SKU-A","x":0.5,"y":0.25,"zone":"left"},{"id":"C-011","level":2,"sku":"SKU-A","x":0.35,"y":0.3,"zone":"centre"},{"id":"C-012","level":2,"sku":"SKU-B","x":0.65,"y":0.3,"zone":"centre"},{"id":"C-013","level":2,"sku":"SKU-B","x":0.85,"y":0.4,"zone":"centre"},{"id":"C-014","level":2,"sku":"SKU-B","x":0.3,"y":0.35,"zone":"right"},{"id":"C-015","level":2,"sku":"SKU-B","x":0.6,"y":0.35,"zone":"right"},{"id":"C-016","level":2,"sku":"SKU-C","x":0.85,"y":0.45,"zone":"right"},{"id":"C-017","level":2,"sku":"SKU-C","x":0.75,"y":0.3,"zone":"left"},{"id":"C-018","level":2,"sku":"SKU-C","x":0.9,"y":0.4,"zone":"left"}],"description":"Example seeded layout: 18 cartons, 3 SKUs, 2 shelf levels. Ground truth only — the audit compares the robot's count against the expected list below.","layoutId":"aisle-3-shelf-b","name":"Aisle 3 — Shelf B","shelf":{"levels":2,"zonesPerLevel":["left","centre","right"]},"skus":[{"expectedQty":8,"label":"Small carton","sku":"SKU-A"},{"expectedQty":6,"label":"Medium carton","sku":"SKU-B"},{"expectedQty":4,"label":"Large carton","sku":"SKU-C"}]}
+{
+  "layoutId": "aisle-3-shelf-b",
+  "name": "Aisle 3 \u2014 Shelf B",
+  "description": "Dense layout: 18 cartons, 3 SKUs. Level 2 holds 10 cartons at 0.30 m spacing \u2014 the tightest in the set.",
+  "shelf": {
+    "levels": 2,
+    "zonesPerLevel": [
+      "left",
+      "centre",
+      "right"
+    ],
+    "width_m": 3.04,
+    "depth_m": 0.5,
+    "level_z_m": {
+      "1": 0.42,
+      "2": 1.02
+    }
+  },
+  "skus": [
+    {
+      "sku": "SKU-A",
+      "label": "Small carton",
+      "size_class": "small",
+      "asset": "cyberwave/open-carton-box",
+      "scale": 0.85,
+      "expectedQty": 8
+    },
+    {
+      "sku": "SKU-B",
+      "label": "Medium carton",
+      "size_class": "medium",
+      "asset": "cyberwave/open-carton-box",
+      "scale": 1.0,
+      "expectedQty": 6
+    },
+    {
+      "sku": "SKU-C",
+      "label": "Large carton",
+      "size_class": "large",
+      "asset": "cyberwave/open-carton-box",
+      "scale": 1.25,
+      "expectedQty": 4
+    }
+  ],
+  "cartons": [
+    {
+      "id": "C-001",
+      "level": 1,
+      "sku": "SKU-A",
+      "x": 0.2,
+      "y": 0.25,
+      "zone": "left"
+    },
+    {
+      "id": "C-002",
+      "level": 1,
+      "sku": "SKU-A",
+      "x": 0.55,
+      "y": 0.25,
+      "zone": "left"
+    },
+    {
+      "id": "C-003",
+      "level": 1,
+      "sku": "SKU-A",
+      "x": 0.9,
+      "y": 0.25,
+      "zone": "left"
+    },
+    {
+      "id": "C-004",
+      "level": 1,
+      "sku": "SKU-A",
+      "x": 1.25,
+      "y": 0.25,
+      "zone": "centre"
+    },
+    {
+      "id": "C-005",
+      "level": 1,
+      "sku": "SKU-A",
+      "x": 1.6,
+      "y": 0.25,
+      "zone": "centre"
+    },
+    {
+      "id": "C-006",
+      "level": 1,
+      "sku": "SKU-B",
+      "x": 2.0,
+      "y": 0.25,
+      "zone": "centre"
+    },
+    {
+      "id": "C-007",
+      "level": 1,
+      "sku": "SKU-B",
+      "x": 2.35,
+      "y": 0.25,
+      "zone": "right"
+    },
+    {
+      "id": "C-008",
+      "level": 1,
+      "sku": "SKU-C",
+      "x": 2.75,
+      "y": 0.25,
+      "zone": "right"
+    },
+    {
+      "id": "C-009",
+      "level": 2,
+      "sku": "SKU-A",
+      "x": 0.15,
+      "y": 0.25,
+      "zone": "left"
+    },
+    {
+      "id": "C-010",
+      "level": 2,
+      "sku": "SKU-A",
+      "x": 0.45,
+      "y": 0.25,
+      "zone": "left"
+    },
+    {
+      "id": "C-011",
+      "level": 2,
+      "sku": "SKU-A",
+      "x": 0.75,
+      "y": 0.25,
+      "zone": "left"
+    },
+    {
+      "id": "C-012",
+      "level": 2,
+      "sku": "SKU-B",
+      "x": 1.05,
+      "y": 0.25,
+      "zone": "centre"
+    },
+    {
+      "id": "C-013",
+      "level": 2,
+      "sku": "SKU-B",
+      "x": 1.35,
+      "y": 0.25,
+      "zone": "centre"
+    },
+    {
+      "id": "C-014",
+      "level": 2,
+      "sku": "SKU-B",
+      "x": 1.65,
+      "y": 0.25,
+      "zone": "centre"
+    },
+    {
+      "id": "C-015",
+      "level": 2,
+      "sku": "SKU-B",
+      "x": 1.95,
+      "y": 0.25,
+      "zone": "centre"
+    },
+    {
+      "id": "C-016",
+      "level": 2,
+      "sku": "SKU-C",
+      "x": 2.25,
+      "y": 0.25,
+      "zone": "right"
+    },
+    {
+      "id": "C-017",
+      "level": 2,
+      "sku": "SKU-C",
+      "x": 2.55,
+      "y": 0.25,
+      "zone": "right"
+    },
+    {
+      "id": "C-018",
+      "level": 2,
+      "sku": "SKU-C",
+      "x": 2.85,
+      "y": 0.25,
+      "zone": "right"
+    }
+  ]
+}
