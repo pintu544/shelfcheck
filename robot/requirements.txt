@@ -3,3 +3,6 @@
 cyberwave
 fastapi
 uvicorn[standard]
+# Needed by paho-mqtt's proxy_set(): MQTT reaches the broker through the
+# VM's egress proxy (see robot/first_loop.py _patch_paho_proxy).
+PySocks
