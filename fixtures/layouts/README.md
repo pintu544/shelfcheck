@@ -34,8 +34,8 @@ list — ground truth is exact by construction.
   the count loop assigns a detection's zone from its bbox the same way.
 - Same-level cartons must not interpenetrate: the required centre gap
   is (width₁ + width₂) / 2 + 0.01 m, with widths from the asset's native
-  size × the SKU scale (open carton 0.32 m, generic box 0.42 m —
-  `robot/layouts.py` `ASSET_DIMS_M`). Cartons must fit on the shelf
+  size × the SKU scale (open carton 0.32 m — `robot/layouts.py`
+  `ASSET_DIMS_M`). Cartons must fit on the shelf
   (no overhang in x/y) and under the shelf top (1.30 m).
 
 ## The five layouts
@@ -44,17 +44,28 @@ list — ground truth is exact by construction.
 |---|---|---|---|
 | aisle-3-shelf-a | 12 | 3 | Sparse baseline, wide spacing |
 | aisle-3-shelf-b | 18 | 3 | Dense; level 2 holds 10 cartons (width-aware spacing) |
-| aisle-3-shelf-c | 15 | 4 | Introduces the flaps-out box (SKU-D) |
-| aisle-4-shelf-a | 16 | 5 | All three sizes + both box assets |
+| aisle-3-shelf-c | 15 | 4 | Introduces the 4th SKU (SKU-D) |
+| aisle-4-shelf-a | 16 | 5 | All three sizes + 5 SKUs |
 | aisle-5-shelf-a | 14 | 6 | Widest SKU spread, fewest per SKU |
 
-SKU visuals: SKU-A/B/C are the open carton box at scales 0.75 / 0.9 /
-1.05 (small / medium / large); SKU-D/E/F are the generic box (flaps
-out) at scales 0.6 / 0.7 / 0.85. Two SKUs never share asset + scale, so
-every SKU looks different in the sim. Scales were set from the measured
-asset sizes (open carton 32 × 23 × 13 cm; generic box 42 × 32 × 26 cm)
-so the widest neighbours still fit the 3.04 m shelf — see
-`docs/slice2-layouts.md`.
+SKU visuals: all six SKUs are the open carton box, distinguished by
+scale — A/B/C at 0.75 / 0.9 / 1.05 (small / medium / large) and
+D/E/F at 0.6 / 0.7 / 0.85. Two SKUs never share asset + scale.
+Scales were set from the measured asset size (open carton
+32 × 23 × 13 cm) so the widest neighbours still fit the 3.04 m shelf
+— see `docs/slice2-layouts.md`.
+
+**Asset change, 1 Dec 2026 (accuracy harness):** D/E/F were originally
+the `cyberwave/generic-box` asset ("flaps out"). That asset is
+Playground-only (`supported_simulation_backends: ['playground']`) — a
+MuJoCo sim refuses to start in any environment containing one
+(`Mujoco simulation is not enabled for: C-008…`, HTTP 400), which
+blocked 3 of 5 layouts in the first harness run. The catalog has no
+other MuJoCo-enabled box asset (searched box/carton/cardboard/crate/
+package — only `open-carton-box` lists `mujoco`), so D/E/F moved to
+`open-carton-box` at their existing scales. Their physical sizes
+shrank (e.g. D is now 0.192 m wide, not 0.252 m); the counts, SKUs,
+positions and zones are unchanged, and all 5 fixtures still validate.
 
 ## History note
 

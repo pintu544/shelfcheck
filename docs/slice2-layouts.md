@@ -39,13 +39,14 @@ only the field shapes moved to what the builder needs.
 |---|---|---|---|
 | aisle-3-shelf-a | 12 | 3 | Sparse baseline |
 | aisle-3-shelf-b | 18 | 3 | Dense; L2 holds 10 cartons (width-aware spacing) |
-| aisle-3-shelf-c | 15 | 4 | Introduces the flaps-out box (SKU-D) |
-| aisle-4-shelf-a | 16 | 5 | All sizes + both box assets |
+| aisle-3-shelf-c | 15 | 4 | Introduces the 4th SKU (SKU-D) |
+| aisle-4-shelf-a | 16 | 5 | All sizes + 5 SKUs |
 | aisle-5-shelf-a | 14 | 6 | Widest SKU spread |
 
-SKU visuals: A/B/C = open carton box at scales 0.75 / 0.9 / 1.05;
-D/E/F = generic box (flaps out) at scales 0.6 / 0.7 / 0.85. No two SKUs share
-asset + scale.
+SKU visuals: all six SKUs are the open carton box — A/B/C at scales
+0.75 / 0.9 / 1.05, D/E/F at scales 0.6 / 0.7 / 0.85. No two SKUs share
+asset + scale. (D/E/F were the generic box until 1 Dec 2026 — see
+"Asset change" below.)
 
 ## Changes to the scaffold fixture
 
@@ -61,6 +62,20 @@ evidence change — the file is a fixture, not a run record.
 A corrupted copy (wrong zone + two cartons 0.01 m apart) fails as
 expected: zone mismatch and the 0.28 m spacing violation are both
 reported, exit 1. The validator is not a rubber stamp.
+
+## Asset change — generic-box is Playground-only (1 Dec 2026)
+
+D/E/F were originally the `cyberwave/generic-box` asset. The accuracy
+harness's first run proved it cannot simulate: a MuJoCo sim refuses
+to start in any environment containing a generic-box twin
+(`Mujoco simulation is not enabled for: C-008…`, HTTP 400), because
+the asset lists only `['playground']` in
+`supported_simulation_backends`. The catalog has no other
+MuJoCo-enabled box asset, so D/E/F moved to `open-carton-box` at
+their existing scales (0.6/0.7/0.85). Counts, SKUs, positions and
+zones are unchanged; all 5 fixtures re-validated PASS. The generic-box
+dims stay in `robot/layouts.py` `ASSET_DIMS_M` as a record (and
+`build_scene.py` keeps its generic bounds) — nothing uses them now.
 
 ## Open risk for T-2.3 — CLOSED 1 Dec 2026 (asset sizes measured)
 

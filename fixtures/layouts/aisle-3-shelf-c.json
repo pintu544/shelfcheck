@@ -44,9 +44,9 @@
     },
     {
       "sku": "SKU-D",
-      "label": "Small carton, flaps out",
+      "label": "Small carton",
       "size_class": "small",
-      "asset": "cyberwave/generic-box",
+      "asset": "cyberwave/open-carton-box",
       "scale": 0.6,
       "expectedQty": 2
     }
