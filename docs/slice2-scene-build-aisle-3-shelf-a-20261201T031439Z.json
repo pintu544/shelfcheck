@@ -1,0 +1,148 @@
+{
+  "script": "robot/build_scene.py",
+  "layout_id": "aisle-3-shelf-a",
+  "started_at_utc": "20261201T031517Z",
+  "environment_uuid": "f808cc41-ad81-405a-b092-64a1aa61302e",
+  "environment_name": "shelfcheck-aisle-3-shelf-a",
+  "primitives": {
+    "cyberwave/ground": "id='ground' name='Ground' primitive_type='ground' template_key='cyberwave/ground' template_version='1.0.0' parameters={'width': 100.0, 'depth': 100.0, 'thickness': 0.02, 'color': '#64748b', 'material': 'concrete'} position={'x': 0.0, 'y': 0.0, 'z': 0.01} size={'x': 100.0, 'y': 100.0, 'z': 0.02} rotation={'w': 1.0, 'x': 0.0, 'y': 0.0, 'z': 0.0} color=None material=None style=None metadata={'semantic_tags': ['ground', 'floor', 'support_surface', 'grounding_surface', 'placement_surface', 'navigable_surface'], 'ui_icon': 'surface', 'support_role': 'ground_floor', 'placement_policy': 'preserve_anchor', 'template_key': 'cyberwave/ground', 'template_version': '1.0.0', 'generator': {'id': 'cyberwave.inline_primitive.ground', 'version': '1.0.0', 'backend': 'inline_primitive'}, 'physics': {'disable_collision': False, 'body_type': 'static', 'docked': True, 'fixed_base': True, 'fixed_base_source': 'kind_default', 'collision': {'shape': 'box', 'boxes': [{'center': {'x': 0.0, 'y': 0.0, 'z': 0.01}, 'size': {'x': 100.0, 'y': 100.0, 'z': 0.02}}]}, 'material': {'kind': 'concrete', 'density_kg_m3': 2400.0, 'friction_static': 0.8, 'friction_dynamic': 0.6, 'restitution': 0.05}, 'volume_m3': 200.0, 'mass_kg': 480000.0, 'mass_source': 'static_fixture'}} compiled={'template_key': 'cyberwave/ground', 'template_version': '1.0.0', 'generator': {'id': 'cyberwave.inline_primitive.ground', 'version': '1.0.0', 'backend': 'inline_primitive'}, 'canonical_kind': 'ground', 'parameters': {'width': 100.0, 'depth': 100.0, 'thickness': 0.02, 'color': '#64748b', 'material': 'concrete'}, 'pose': {'position': {'x': 0.0, 'y': 0.0, 'z': 0.0}, 'rotation': {'w': 1.0, 'x': 0.0, 'y': 0.0, 'z': 0.0}}, 'bbox': {'min': {'x': -50.0, 'y': -50.0, 'z': 0.0}, 'max': {'x': 50.0, 'y': 50.0, 'z': 0.02}}, 'visual': {'backend': 'inline_primitive', 'shape': 'ground', 'color': '#64748b', 'material': 'concrete', 'box_count': 1, 'boxes': [{'center': {'x': 0.0, 'y': 0.0, 'z': 0.01}, 'size': {'x': 100.0, 'y': 100.0, 'z': 0.02}}]}, 'collision': {'backend': 'oriented_boxes', 'source_generator': 'cyberwave.inline_primitive.ground', 'boxes': [{'center': {'x': 0.0, 'y': 0.0, 'z': 0.01}, 'size': {'x': 100.0, 'y': 100.0, 'z': 0.02}}]}, 'physics': {'disable_collision': False, 'body_type': 'static', 'docked': True, 'fixed_base': True, 'fixed_base_source': 'kind_default', 'collision': {'shape': 'box', 'boxes': [{'center': {'x': 0.0, 'y': 0.0, 'z': 0.01}, 'size': {'x': 100.0, 'y': 100.0, 'z': 0.02}}]}, 'material': {'kind': 'concrete', 'density_kg_m3': 2400.0, 'friction_static': 0.8, 'friction_dynamic': 0.6, 'restitution': 0.05}, 'volume_m3': 200.0, 'mass_kg': 480000.0, 'mass_source': 'static_fixture'}, 'anchors': [{'name': 'center', 'position': {'x': 0.0, 'y': 0.0, 'z': 0.01}}, {'name': 'floor_center', 'position': {'x': 0.0, 'y': 0.0, 'z': 0.0}}, {'name': 'top_center', 'position': {'x': 0.0, 'y': 0.0, 'z': 0.02}}], 'surfaces': [{'name': 'footprint', 'plane': 'XY', 'z': 0.0, 'bbox': {'min': {'x': -50.0, 'y': -50.0, 'z': 0.0}, 'max': {'x': 50.0, 'y': 50.0, 'z': 0.02}}}, {'name': 'top', 'plane': 'XY', 'z': 0.02, 'bbox': {'min': {'x': -50.0, 'y': -50.0, 'z': 0.0}, 'max': {'x': 50.0, 'y': 50.0, 'z': 0.02}}}], 'summary': {'kind': 'ground', 'template': 'cyberwave/ground@1.0.0', 'generator_backend': 'inline_primitive', 'box_count': 1, 'bbox_size': {'x': 100.0, 'y': 100.0, 'z': 0.02}, 'spatial_traits': []}, 'warnings': [], 'artifacts': [{'type': 'procedural_ref', 'uri': 'procedural://cyberwave/ground@1.0.0', 'generated_files': []}]} visible=True locked=False fixed_base=True attach_to=None attach_offset=None revision=None validation_warnings=[]",
+    "cyberwave/shelf_array": "id='shelf_rack' name='Shelf Rack' primitive_type='shelf_array' template_key='cyberwave/shelf_array' template_version='1.0.0' parameters={'bays': 2, 'levels': 4, 'bay_width': 0.9, 'level_height': 0.35, 'depth': 0.35, 'post_width': 0.04, 'color': '#a16207', 'material': 'wood'} position={'x': 0.0, 'y': 0.0, 'z': 0.7} size={'x': 1.84, 'y': 0.35, 'z': 1.4} rotation={'w': 1.0, 'x': 0.0, 'y': 0.0, 'z': 0.0} color=None material=None style=None metadata={'template_key': 'cyberwave/shelf_array', 'template_version': '1.0.0', 'generator': {'id': 'cyberwave.compound_boxes.shelf_array', 'version': '1.0.0', 'backend': 'compound_boxes'}, 'physics': {'disable_collision': False, 'body_type': 'static', 'docked': True, 'fixed_base': True, 'fixed_base_source': 'kind_default', 'collision': {'shape': 'compound_boxes', 'boxes': [{'center': {'x': -0.9, 'y': 0.0, 'z': 0.7}, 'size': {'x': 0.04, 'y': 0.35, 'z': 1.4}}, {'center': {'x': 0.0, 'y': 0.0, 'z': 0.7}, 'size': {'x': 0.04, 'y': 0.35, 'z': 1.4}}, {'center': {'x': 0.9, 'y': 0.0, 'z': 0.7}, 'size': {'x': 0.04, 'y': 0.35, 'z': 1.4}}, {'center': {'x': 0.0, 'y': 0.0, 'z': 0.175}, 'size': {'x': 1.8, 'y': 0.35, 'z': 0.04}}, {'center': {'x': 0.0, 'y': 0.0, 'z': 0.525}, 'size': {'x': 1.8, 'y': 0.35, 'z': 0.04}}, {'center': {'x': 0.0, 'y': 0.0, 'z': 0.875}, 'size': {'x': 1.8, 'y': 0.35, 'z': 0.04}}, {'center': {'x': 0.0, 'y': 0.0, 'z': 1.225}, 'size': {'x': 1.8, 'y': 0.35, 'z': 0.04}}]}, 'material': {'kind': 'wood', 'density_kg_m3': 600.0, 'friction_static': 0.5, 'friction_dynamic': 0.35, 'restitution': 0.2}, 'volume_m3': 0.1596, 'mass_kg': 95.76, 'mass_source': 'static_fixture'}} compiled={'template_key': 'cyberwave/shelf_array', 'template_version': '1.0.0', 'generator': {'id': 'cyberwave.compound_boxes.shelf_array', 'version': '1.0.0', 'backend': 'compound_boxes'}, 'canonical_kind': 'shelf_array', 'parameters': {'bays': 2, 'levels': 4, 'bay_width': 0.9, 'level_height': 0.35, 'depth': 0.35, 'post_width': 0.04, 'color': '#a16207', 'material': 'wood'}, 'pose': {'position': {'x': 0.0, 'y': 0.0, 'z': 0.0}, 'rotation': {'w': 1.0, 'x': 0.0, 'y': 0.0, 'z': 0.0}}, 'bbox': {'min': {'x': -0.92, 'y': -0.175, 'z': 0.0}, 'max': {'x': 0.92, 'y': 0.175, 'z': 1.4}}, 'visual': {'backend': 'compound_boxes', 'shape': 'shelf_array', 'color': '#a16207', 'material': 'wood', 'box_count': 7, 'boxes': [{'center': {'x': -0.9, 'y': 0.0, 'z': 0.7}, 'size': {'x': 0.04, 'y': 0.35, 'z': 1.4}}, {'center': {'x': 0.0, 'y': 0.0, 'z': 0.7}, 'size': {'x': 0.04, 'y': 0.35, 'z': 1.4}}, {'center': {'x': 0.9, 'y': 0.0, 'z': 0.7}, 'size': {'x': 0.04, 'y': 0.35, 'z': 1.4}}, {'center': {'x': 0.0, 'y': 0.0, 'z': 0.175}, 'size': {'x': 1.8, 'y': 0.35, 'z': 0.04}}, {'center': {'x': 0.0, 'y': 0.0, 'z': 0.5249999999999999}, 'size': {'x': 1.8, 'y': 0.35, 'z': 0.04}}, {'center': {'x': 0.0, 'y': 0.0, 'z': 0.875}, 'size': {'x': 1.8, 'y': 0.35, 'z': 0.04}}, {'center': {'x': 0.0, 'y': 0.0, 'z': 1.2249999999999999}, 'size': {'x': 1.8, 'y': 0.35, 'z': 0.04}}]}, 'collision': {'backend': 'oriented_boxes', 'source_generator': 'cyberwave.compound_boxes.shelf_array', 'boxes': [{'center': {'x': -0.9, 'y': 0.0, 'z': 0.7}, 'size': {'x': 0.04, 'y': 0.35, 'z': 1.4}}, {'center': {'x': 0.0, 'y': 0.0, 'z': 0.7}, 'size': {'x': 0.04, 'y': 0.35, 'z': 1.4}}, {'center': {'x': 0.9, 'y': 0.0, 'z': 0.7}, 'size': {'x': 0.04, 'y': 0.35, 'z': 1.4}}, {'center': {'x': 0.0, 'y': 0.0, 'z': 0.175}, 'size': {'x': 1.8, 'y': 0.35, 'z': 0.04}}, {'center': {'x': 0.0, 'y': 0.0, 'z': 0.525}, 'size': {'x': 1.8, 'y': 0.35, 'z': 0.04}}, {'center': {'x': 0.0, 'y': 0.0, 'z': 0.875}, 'size': {'x': 1.8, 'y': 0.35, 'z': 0.04}}, {'center': {'x': 0.0, 'y': 0.0, 'z': 1.225}, 'size': {'x': 1.8, 'y': 0.35, 'z': 0.04}}]}, 'physics': {'disable_collision': False, 'body_type': 'static', 'docked': True, 'fixed_base': True, 'fixed_base_source': 'kind_default', 'collision': {'shape': 'compound_boxes', 'boxes': [{'center': {'x': -0.9, 'y': 0.0, 'z': 0.7}, 'size': {'x': 0.04, 'y': 0.35, 'z': 1.4}}, {'center': {'x': 0.0, 'y': 0.0, 'z': 0.7}, 'size': {'x': 0.04, 'y': 0.35, 'z': 1.4}}, {'center': {'x': 0.9, 'y': 0.0, 'z': 0.7}, 'size': {'x': 0.04, 'y': 0.35, 'z': 1.4}}, {'center': {'x': 0.0, 'y': 0.0, 'z': 0.175}, 'size': {'x': 1.8, 'y': 0.35, 'z': 0.04}}, {'center': {'x': 0.0, 'y': 0.0, 'z': 0.525}, 'size': {'x': 1.8, 'y': 0.35, 'z': 0.04}}, {'center': {'x': 0.0, 'y': 0.0, 'z': 0.875}, 'size': {'x': 1.8, 'y': 0.35, 'z': 0.04}}, {'center': {'x': 0.0, 'y': 0.0, 'z': 1.225}, 'size': {'x': 1.8, 'y': 0.35, 'z': 0.04}}]}, 'material': {'kind': 'wood', 'density_kg_m3': 600.0, 'friction_static': 0.5, 'friction_dynamic': 0.35, 'restitution': 0.2}, 'volume_m3': 0.1596, 'mass_kg': 95.76, 'mass_source': 'static_fixture'}, 'anchors': [{'name': 'center', 'position': {'x': 0.0, 'y': 0.0, 'z': 0.7}}, {'name': 'floor_center', 'position': {'x': 0.0, 'y': 0.0, 'z': 0.0}}, {'name': 'top_center', 'position': {'x': 0.0, 'y': 0.0, 'z': 1.4}}], 'surfaces': [{'name': 'footprint', 'plane': 'XY', 'z': 0.0, 'bbox': {'min': {'x': -0.92, 'y': -0.175, 'z': 0.0}, 'max': {'x': 0.92, 'y': 0.175, 'z': 1.4}}}, {'name': 'top', 'plane': 'XY', 'z': 1.4, 'bbox': {'min': {'x': -0.92, 'y': -0.175, 'z': 0.0}, 'max': {'x': 0.92, 'y': 0.175, 'z': 1.4}}}], 'summary': {'kind': 'shelf_array', 'template': 'cyberwave/shelf_array@1.0.0', 'generator_backend': 'compound_boxes', 'box_count': 7, 'bbox_size': {'x': 1.84, 'y': 0.35, 'z': 1.4}, 'spatial_traits': []}, 'warnings': [], 'artifacts': [{'type': 'procedural_ref', 'uri': 'procedural://cyberwave/shelf_array@1.0.0', 'generated_files': []}]} visible=True locked=False fixed_base=True attach_to=None attach_offset=None revision=None validation_warnings=[{'code': 'approximate_overlap', 'severity': 'warning', 'message': 'Procedural primitive substantially overlaps another primitive footprint.', 'related_id': 'ground', 'overlap_ratio': 1.0}]",
+    "cyberwave/work_table": "id='table_arm' name='Arm Table' primitive_type='work_table' template_key='cyberwave/work_table' template_version='1.0.0' parameters={'width': 1.8, 'depth': 0.8, 'height': 0.85, 'top_thickness': 0.08, 'leg_width': 0.06, 'color': '#f97316', 'material': 'laminate_metal'} position={'x': 0.0, 'y': 0.0, 'z': 0.425} size={'x': 1.8, 'y': 0.8, 'z': 0.85} rotation={'w': 1.0, 'x': 0.0, 'y': 0.0, 'z': 0.0} color=None material=None style=None metadata={'semantic_tags': ['work_surface', 'support_surface', 'placement_surface', 'manipulation', 'lab', 'workshop', 'inspection', 'office'], 'ui_icon': 'surface', 'template_key': 'cyberwave/work_table', 'template_version': '1.0.0', 'generator': {'id': 'cyberwave.compound_boxes.work_table', 'version': '1.0.0', 'backend': 'compound_boxes'}, 'physics': {'disable_collision': False, 'body_type': 'static', 'docked': True, 'fixed_base': True, 'fixed_base_source': 'kind_default', 'collision': {'shape': 'compound_boxes', 'boxes': [{'center': {'x': 0.0, 'y': 0.0, 'z': 0.81}, 'size': {'x': 1.8, 'y': 0.8, 'z': 0.08}}, {'center': {'x': -0.87, 'y': -0.37, 'z': 0.385}, 'size': {'x': 0.06, 'y': 0.06, 'z': 0.77}}, {'center': {'x': -0.87, 'y': 0.37, 'z': 0.385}, 'size': {'x': 0.06, 'y': 0.06, 'z': 0.77}}, {'center': {'x': 0.87, 'y': -0.37, 'z': 0.385}, 'size': {'x': 0.06, 'y': 0.06, 'z': 0.77}}, {'center': {'x': 0.87, 'y': 0.37, 'z': 0.385}, 'size': {'x': 0.06, 'y': 0.06, 'z': 0.77}}]}, 'material': {'kind': 'laminate_metal', 'density_kg_m3': 7850.0, 'friction_static': 0.55, 'friction_dynamic': 0.4, 'restitution': 0.05}, 'volume_m3': 0.126288, 'mass_kg': 991.3608, 'mass_source': 'static_fixture'}} compiled={'template_key': 'cyberwave/work_table', 'template_version': '1.0.0', 'generator': {'id': 'cyberwave.compound_boxes.work_table', 'version': '1.0.0', 'backend': 'compound_boxes'}, 'canonical_kind': 'work_table', 'parameters': {'width': 1.8, 'depth': 0.8, 'height': 0.85, 'top_thickness': 0.08, 'leg_width': 0.06, 'color': '#f97316', 'material': 'laminate_metal'}, 'pose': {'position': {'x': 0.0, 'y': 0.0, 'z': 0.0}, 'rotation': {'w': 1.0, 'x': 0.0, 'y': 0.0, 'z': 0.0}}, 'bbox': {'min': {'x': -0.9, 'y': -0.4, 'z': 0.0}, 'max': {'x': 0.9, 'y': 0.4, 'z': 0.85}}, 'visual': {'backend': 'compound_boxes', 'shape': 'work_table', 'color': '#f97316', 'material': 'laminate_metal', 'box_count': 5, 'boxes': [{'center': {'x': 0.0, 'y': 0.0, 'z': 0.81}, 'size': {'x': 1.8, 'y': 0.8, 'z': 0.08}}, {'center': {'x': -0.87, 'y': -0.37, 'z': 0.385}, 'size': {'x': 0.06, 'y': 0.06, 'z': 0.77}}, {'center': {'x': -0.87, 'y': 0.37, 'z': 0.385}, 'size': {'x': 0.06, 'y': 0.06, 'z': 0.77}}, {'center': {'x': 0.87, 'y': -0.37, 'z': 0.385}, 'size': {'x': 0.06, 'y': 0.06, 'z': 0.77}}, {'center': {'x': 0.87, 'y': 0.37, 'z': 0.385}, 'size': {'x': 0.06, 'y': 0.06, 'z': 0.77}}]}, 'collision': {'backend': 'oriented_boxes', 'source_generator': 'cyberwave.compound_boxes.work_table', 'boxes': [{'center': {'x': 0.0, 'y': 0.0, 'z': 0.81}, 'size': {'x': 1.8, 'y': 0.8, 'z': 0.08}}, {'center': {'x': -0.87, 'y': -0.37, 'z': 0.385}, 'size': {'x': 0.06, 'y': 0.06, 'z': 0.77}}, {'center': {'x': -0.87, 'y': 0.37, 'z': 0.385}, 'size': {'x': 0.06, 'y': 0.06, 'z': 0.77}}, {'center': {'x': 0.87, 'y': -0.37, 'z': 0.385}, 'size': {'x': 0.06, 'y': 0.06, 'z': 0.77}}, {'center': {'x': 0.87, 'y': 0.37, 'z': 0.385}, 'size': {'x': 0.06, 'y': 0.06, 'z': 0.77}}]}, 'physics': {'disable_collision': False, 'body_type': 'static', 'docked': True, 'fixed_base': True, 'fixed_base_source': 'kind_default', 'collision': {'shape': 'compound_boxes', 'boxes': [{'center': {'x': 0.0, 'y': 0.0, 'z': 0.81}, 'size': {'x': 1.8, 'y': 0.8, 'z': 0.08}}, {'center': {'x': -0.87, 'y': -0.37, 'z': 0.385}, 'size': {'x': 0.06, 'y': 0.06, 'z': 0.77}}, {'center': {'x': -0.87, 'y': 0.37, 'z': 0.385}, 'size': {'x': 0.06, 'y': 0.06, 'z': 0.77}}, {'center': {'x': 0.87, 'y': -0.37, 'z': 0.385}, 'size': {'x': 0.06, 'y': 0.06, 'z': 0.77}}, {'center': {'x': 0.87, 'y': 0.37, 'z': 0.385}, 'size': {'x': 0.06, 'y': 0.06, 'z': 0.77}}]}, 'material': {'kind': 'laminate_metal', 'density_kg_m3': 7850.0, 'friction_static': 0.55, 'friction_dynamic': 0.4, 'restitution': 0.05}, 'volume_m3': 0.126288, 'mass_kg': 991.3608, 'mass_source': 'static_fixture'}, 'anchors': [{'name': 'center', 'position': {'x': 0.0, 'y': 0.0, 'z': 0.425}}, {'name': 'floor_center', 'position': {'x': 0.0, 'y': 0.0, 'z': 0.0}}, {'name': 'top_center', 'position': {'x': 0.0, 'y': 0.0, 'z': 0.85}}], 'surfaces': [{'name': 'footprint', 'plane': 'XY', 'z': 0.0, 'bbox': {'min': {'x': -0.9, 'y': -0.4, 'z': 0.0}, 'max': {'x': 0.9, 'y': 0.4, 'z': 0.85}}}, {'name': 'top', 'plane': 'XY', 'z': 0.85, 'bbox': {'min': {'x': -0.9, 'y': -0.4, 'z': 0.0}, 'max': {'x': 0.9, 'y': 0.4, 'z': 0.85}}}], 'summary': {'kind': 'work_table', 'template': 'cyberwave/work_table@1.0.0', 'generator_backend': 'compound_boxes', 'box_count': 5, 'bbox_size': {'x': 1.8, 'y': 0.8, 'z': 0.85}, 'spatial_traits': []}, 'warnings': [], 'artifacts': [{'type': 'procedural_ref', 'uri': 'procedural://cyberwave/work_table@1.0.0', 'generated_files': []}]} visible=True locked=False fixed_base=True attach_to=None attach_offset=None revision=None validation_warnings=[{'code': 'approximate_overlap', 'severity': 'warning', 'message': 'Procedural primitive substantially overlaps another primitive footprint.', 'related_id': 'ground', 'overlap_ratio': 1.0}, {'code': 'approximate_overlap', 'severity': 'warning', 'message': 'Procedural primitive substantially overlaps another primitive footprint.', 'related_id': 'shelf_rack', 'overlap_ratio': 0.978}]"
+  },
+  "arm": "GripperJointTwin(uuid='754f9de5-13a8-4066-8df2-4788eb162312', name='so101-arm')",
+  "camera": "CameraTwin(uuid='20921803-b9c0-4433-8b27-97f58feaaeb3', name='shelf-camera', sensors=['rgb'])",
+  "cartons_placed": [
+    {
+      "id": "C-001",
+      "sku": "SKU-A",
+      "center": [
+        -1.38,
+        -0.65,
+        0.469
+      ],
+      "scale": 0.75,
+      "twin": "Twin(uuid='5fc8d014-4e2d-4561-a599-0d78320e98ff', name='C-001')"
+    },
+    {
+      "id": "C-002",
+      "sku": "SKU-A",
+      "center": [
+        -1.125,
+        -0.65,
+        0.469
+      ],
+      "scale": 0.75,
+      "twin": "Twin(uuid='c3a8fe83-707f-47df-a706-72c481d7dad6', name='C-002')"
+    },
+    {
+      "id": "C-003",
+      "sku": "SKU-A",
+      "center": [
+        -0.87,
+        -0.65,
+        0.469
+      ],
+      "scale": 0.75,
+      "twin": "Twin(uuid='6f4a43ce-8bd8-4bac-a326-24036a0c868a', name='C-003')"
+    },
+    {
+      "id": "C-004",
+      "sku": "SKU-B",
+      "center": [
+        -0.591,
+        -0.65,
+        0.478
+      ],
+      "scale": 0.9,
+      "twin": "Twin(uuid='f4894972-30c6-4206-8e36-8ccd715ee6ba', name='C-004')"
+    },
+    {
+      "id": "C-005",
+      "sku": "SKU-B",
+      "center": [
+        -0.288,
+        -0.65,
+        0.478
+      ],
+      "scale": 0.9,
+      "twin": "Twin(uuid='87fd4997-510e-4da1-b9e4-fcf8950205c7', name='C-005')"
+    },
+    {
+      "id": "C-006",
+      "sku": "SKU-C",
+      "center": [
+        0.039,
+        -0.65,
+        0.488
+      ],
+      "scale": 1.05,
+      "twin": "Twin(uuid='5fa5e27e-5ac2-47f1-8aed-1b5e55f0719f', name='C-006')"
+    },
+    {
+      "id": "C-007",
+      "sku": "SKU-A",
+      "center": [
+        -1.38,
+        -0.65,
+        1.069
+      ],
+      "scale": 0.75,
+      "twin": "Twin(uuid='bd91847f-db0f-4ecd-8bb0-227d91a2e173', name='C-007')"
+    },
+    {
+      "id": "C-008",
+      "sku": "SKU-A",
+      "center": [
+        -1.125,
+        -0.65,
+        1.069
+      ],
+      "scale": 0.75,
+      "twin": "Twin(uuid='0ba884bb-7761-4428-a0ec-e12933c9df0c', name='C-008')"
+    },
+    {
+      "id": "C-009",
+      "sku": "SKU-A",
+      "center": [
+        -0.87,
+        -0.65,
+        1.069
+      ],
+      "scale": 0.75,
+      "twin": "Twin(uuid='8d26940b-fbab-4ca0-aae5-bb84120f0918', name='C-009')"
+    },
+    {
+      "id": "C-010",
+      "sku": "SKU-B",
+      "center": [
+        -0.591,
+        -0.65,
+        1.079
+      ],
+      "scale": 0.9,
+      "twin": "Twin(uuid='c7ae036a-34cc-48bd-b347-4ad0a4e9be00', name='C-010')"
+    },
+    {
+      "id": "C-011",
+      "sku": "SKU-B",
+      "center": [
+        -0.288,
+        -0.65,
+        1.079
+      ],
+      "scale": 0.9,
+      "twin": "Twin(uuid='1a54a2b6-e2b1-4cb4-aded-2e4cd623e5d2', name='C-011')"
+    },
+    {
+      "id": "C-012",
+      "sku": "SKU-C",
+      "center": [
+        0.039,
+        -0.65,
+        1.088
+      ],
+      "scale": 1.05,
+      "twin": "Twin(uuid='8f3a47d3-375f-4d8a-bfc3-ff2a0d12ed0d', name='C-012')"
+    }
+  ]
+}

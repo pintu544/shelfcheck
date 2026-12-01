@@ -9,3 +9,19 @@ uvicorn[standard]
 # Needed by paho-mqtt's proxy_set(): MQTT reaches the broker through the
 # VM's egress proxy (see robot/first_loop.py _patch_paho_proxy).
 PySocks
+
+# Slice 2 (T-2.3) — YOLO count loop (ultralytics + opencv). Installed
+# versions: ultralytics 8.4.170, opencv-python-headless 4.14.0.94.
+# NOTE on torch: do NOT `pip install torch` from PyPI on this VM — the
+# PyPI wheel is the CUDA build (873 MB); pip stalls downloading it at
+# ~215 MB, and even installed it fails to import without the NVIDIA
+# runtime libs (libcudart.so.12). Use the CPU wheel instead:
+#   curl -L -o torch-2.10.0+cpu-cp312-cp312-manylinux_2_28_x86_64.whl \
+#     https://download.pytorch.org/whl/cpu/torch-2.10.0%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl
+#   robot/.venv/bin/pip install --no-deps torch-2.10.0+cpu-*.whl
+# then: robot/.venv/bin/pip install "cyberwave[ml,camera]==0.7.6"
+# (torch already satisfied, so pip only fetches ultralytics/opencv/av).
+# YOLO weights (yoloe-11s-seg.pt, yolo26n.pt) are downloaded on first
+# YOLO() use into robot/weights/ and are gitignored (*.pt).
+ultralytics>=8.4,<8.4.171
+opencv-python-headless>=4.8.0,<5.0.0

@@ -19,7 +19,13 @@ out/
 # Audit run logs (append-only, local only — never committed)
 runs/
 
+# YOLO weights (downloaded on demand, ~32 MB — never committed)
+*.pt
+
 # OS / editors
 .DS_Store
 .vscode/
 .idea/
+# MobileCLIP text-encoder weights for YOLOE (600 MB TorchScript, downloaded
+# on first set_classes() — lives in robot/weights/, never committed)
+mobileclip_blt.ts
