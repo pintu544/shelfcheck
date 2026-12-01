@@ -26,10 +26,21 @@ Detection findings (full evidence: docs/slice2-yolo-detection.md):
   affect("simulation"); mid-sim edits are ignored by the running sim.
 - get_frame() returns BGR; save frames as frame[:, :, ::-1] (RGB).
 
-Calibrated pixel map (count pose only, 640 px wide frame):
-  pixel_x = 216.2 * world_X + 317.8
-  Fit from 9 clean YOLOE boxes on a reference frame (least squares,
-  max residual 6.6 px). Row bands: box y-centre < 256 -> level 2,
+T-2.7 (1 Dec 2026): the shelf is now 4.04 m wide (4 bays) and does
+not fit one frame (640 px ~= 2.96 m of shelf at ~209 px/m), so the
+loop runs TWO camera poses per layout — x -1.01 and +1.01 m (centres
+of the two shelf halves), same y -2.2, z 1.15, yaw 90 — three sweep
+waypoints each. The pixel map was recalibrated per pose
+(/tmp/calibrate_pose.py probe on the rebuilt shelf-a scene, 14
+matched YOLOE boxes): joint least-squares fit, shared slope, per-pose
+intercept — max residual 7.5 px. The Y band split (256) is unchanged:
+an X translation does not move the row bands (probe: level-1 box
+centres 325-328, level-2 198-202).
+
+Calibrated pixel map (count poses only, 640 px wide frame):
+  pixel_x = 209.4 * world_X + B,  B = 529.4 (cam x -1.01) / 111.3 (cam x +1.01)
+  Fit from 14 clean YOLOE boxes on reference frames (least squares,
+  max residual 7.5 px). Row bands: box y-centre < 256 -> level 2,
   >= 256 -> level 1 (upper boxes end ~215, lower start ~298).
   A carton is covered when a detection's x-interval overlaps its
   predicted interval by >= 40% of the predicted width.
@@ -64,15 +75,17 @@ YOLOE_PROMPTS = ["box", "cardboard box", "open box", "carton",
 YOLO26_MODEL = os.path.join(WEIGHTS_DIR, "yolo26n.pt")
 DEFAULT_CONF = 0.05
 
-# Calibrated count pose (camera) — see module docstring. Set BEFORE
+# Calibrated count poses (camera) — see module docstring. Set BEFORE
 # affect("simulation"); the build-time pose (0, -1.8, 1.3) looks down too
-# steeply and hides the upper level.
-COUNT_POSE = (0.0, -2.2, 1.15)
+# steeply and hides the upper level. T-2.7: two poses, one per shelf half
+# (the 4.04 m shelf does not fit a single frame).
+COUNT_POSES = [(-1.01, -2.2, 1.15), (1.01, -2.2, 1.15)]
 COUNT_YAW_DEG = 90
 
-# Calibrated pixel map for COUNT_POSE at 640 px frame width.
-X_MAP_A = 216.2
-X_MAP_B = 317.8
+# Calibrated pixel map for COUNT_POSES at 640 px frame width (T-2.7
+# joint fit; per-pose intercept keyed by camera x).
+X_MAP_A = 209.4
+X_MAP_B_BY_POSE = {-1.01: 529.4, 1.01: 111.3}
 Y_BAND_SPLIT = 256          # box y-centre < split -> level 2, else level 1
 OVERLAP_MIN = 0.40          # fraction of a carton's predicted interval
 MAX_BOX_H_PX = 100          # sanity cap: a carton is <= ~60 px tall here
@@ -176,8 +189,8 @@ def boxes_from_result(result, model: str):
     return dets
 
 
-def predicted_intervals(data):
-    """Per-carton predicted pixel x-intervals at the count pose.
+def predicted_intervals(data, x_map_b):
+    """Per-carton predicted pixel x-intervals at one count pose.
 
     world X comes from layouts.shelf_to_world (x right from the shelf's
     left edge); width from the SKU scale (layouts.carton_dims_m).
@@ -191,7 +204,7 @@ def predicted_intervals(data):
             float(carton["x"]), float(carton["y"]), int(carton["level"]),
             data["shelf"])
         half_w_px = (dims["width"] / 2.0) * X_MAP_A
-        cx_px = X_MAP_A * x_world + X_MAP_B
+        cx_px = X_MAP_A * x_world + x_map_b
         out[carton["id"]] = (int(carton["level"]),
                              round(cx_px - half_w_px, 1),
                              round(cx_px + half_w_px, 1))
@@ -262,7 +275,10 @@ def run(layout_id: str, conf: float) -> dict:
     expected = {}
     for carton in data["cartons"]:
         expected[carton["sku"]] = expected.get(carton["sku"], 0) + 1
-    intervals = predicted_intervals(data)
+    intervals_by_pose = {
+        pose[0]: predicted_intervals(data, X_MAP_B_BY_POSE[pose[0]])
+        for pose in COUNT_POSES
+    }
     print(f"[count] layout {layout_id}: {len(data['cartons'])} cartons, "
           f"expected {expected}")
 
@@ -286,9 +302,11 @@ def run(layout_id: str, conf: float) -> dict:
         "layout_id": layout_id,
         "started_at_utc": started,
         "environment_uuid": env.uuid,
-        "count_pose": list(COUNT_POSE),
+        "count_poses": [list(p) for p in COUNT_POSES],
         "count_yaw_deg": COUNT_YAW_DEG,
-        "x_map": {"a": X_MAP_A, "b": X_MAP_B},
+        "x_map": {"a": X_MAP_A,
+                  "b_by_pose": {str(k): v
+                                for k, v in X_MAP_B_BY_POSE.items()}},
         "y_band_split": Y_BAND_SPLIT,
         "overlap_min": OVERLAP_MIN,
         "yoloe_model": os.path.basename(YOLOE_MODEL),
@@ -297,81 +315,133 @@ def run(layout_id: str, conf: float) -> dict:
         "conf": conf,
         "frames": [],
         "expected": expected,
-        "predicted_intervals": {k: list(v) for k, v in intervals.items()},
+        "predicted_intervals_by_pose": {
+            str(k): {cid: list(v) for cid, v in iv.items()}
+            for k, iv in intervals_by_pose.items()},
+        "pose_errors": [],
     }
     try:
-        # Camera pose MUST be set before the sim starts (mid-sim edits
-        # are ignored by the running MuJoCo instance).
-        cam.edit_position(x=COUNT_POSE[0], y=COUNT_POSE[1], z=COUNT_POSE[2])
-        cam.edit_rotation(yaw=COUNT_YAW_DEG)
-        print(f"[count] camera -> {COUNT_POSE} yaw={COUNT_YAW_DEG}")
-        cw.affect("simulation")  # auto-starts MuJoCo
-        print('[count] affect("simulation") — MuJoCo starting')
-        time.sleep(12)
-        arm.policy.ensure_attached()
-        print("[count] controller policy attached")
-        time.sleep(2)
-
         model = load_yoloe()
         seen_cartons = set()
         frame_logs = []
-        for idx, (wp_name, pose) in enumerate(WAYPOINTS):
-            arm.set_joints(pose, degrees=True)
-            time.sleep(MOVE_PAUSE_S)
-            joints = first_loop.to_degrees(
-                arm.get_joints(timeout=first_loop.READ_TIMEOUT_S))
-            print(f"[count] waypoint {wp_name}: joints {joints}")
+        frame_no = 0
+        # Two sim sessions, one per camera pose: the 4.04 m shelf does
+        # not fit a single frame. The camera pose MUST be set before
+        # each affect("simulation") (mid-sim edits are ignored), and
+        # the sim is stopped between poses. A pose that fails is
+        # recorded and the other pose still runs; only a total failure
+        # (no frames at all) aborts the count.
+        for pose_idx, pose in enumerate(COUNT_POSES):
+            cam_x = pose[0]
+            intervals = intervals_by_pose[cam_x]
+            try:
+                cam.edit_position(x=pose[0], y=pose[1], z=pose[2])
+                cam.edit_rotation(yaw=COUNT_YAW_DEG)
+                print(f"[count] camera -> {pose} yaw={COUNT_YAW_DEG}")
+                cw.affect("simulation")  # auto-starts MuJoCo
+                print('[count] affect("simulation") — MuJoCo starting')
+                time.sleep(12)
+                arm.policy.ensure_attached()
+                print("[count] controller policy attached")
+                time.sleep(2)
+            except Exception as exc:  # noqa: BLE001
+                log["pose_errors"].append(
+                    {"pose_index": pose_idx, "pose_x": cam_x,
+                     "stage": "sim_start", "error": repr(exc)})
+                print(f"[count] pose {pose_idx} sim start FAILED: {exc!r}")
+                continue
+            try:
+                for idx, (wp_name, joints_pose) in enumerate(WAYPOINTS):
+                    arm.set_joints(joints_pose, degrees=True)
+                    time.sleep(MOVE_PAUSE_S)
+                    joints = first_loop.to_degrees(
+                        arm.get_joints(timeout=first_loop.READ_TIMEOUT_S))
+                    print(f"[count] pose {pose_idx} waypoint {wp_name}: "
+                          f"joints {joints}")
 
-            frame = None
-            for attempt in range(1, FRAME_RETRIES + 1):
-                frame = cam.get_frame(format="numpy", source="cloud")
-                if frame is not None:
-                    break
-                print(f"[count] frame attempt {attempt} returned None; retrying")
-                time.sleep(5)
-            if frame is None:
-                raise SystemExit(
-                    f"no frame from shelf-camera at {wp_name} after "
-                    f"{FRAME_RETRIES} attempts")
-            print(f"[count] frame {idx} ({wp_name}): shape {frame.shape}")
-            h, w = frame.shape[0], frame.shape[1]
+                    frame = None
+                    for attempt in range(1, FRAME_RETRIES + 1):
+                        frame = cam.get_frame(format="numpy", source="cloud")
+                        if frame is not None:
+                            break
+                        print(f"[count] frame attempt {attempt} returned "
+                              f"None; retrying")
+                        time.sleep(5)
+                    if frame is None:
+                        log["pose_errors"].append(
+                            {"pose_index": pose_idx, "pose_x": cam_x,
+                             "stage": f"frame_{wp_name}",
+                             "error": "no frame after 3 attempts"})
+                        print(f"[count] pose {pose_idx} {wp_name}: no "
+                              f"frame after 3 attempts; abandoning pose")
+                        break
+                    print(f"[count] frame {frame_no} (pose {pose_idx}, "
+                          f"{wp_name}): shape {frame.shape}")
 
-            # get_frame returns BGR; save RGB, run YOLO on enhanced BGR.
-            from PIL import Image
-            rgb = frame[:, :, ::-1]
-            raw_path = os.path.join(frames_dir, f"frame-{idx}-{wp_name}.jpg")
-            Image.fromarray(rgb).save(raw_path, quality=92)
+                    # get_frame returns BGR; save RGB, run YOLO on enhanced BGR.
+                    from PIL import Image
+                    rgb = frame[:, :, ::-1]
+                    raw_path = os.path.join(
+                        frames_dir, f"frame-p{pose_idx}-{idx}-{wp_name}.jpg")
+                    Image.fromarray(rgb).save(raw_path, quality=92)
 
-            result = model.predict(enhance(frame), conf=conf, verbose=False)
-            dets = boxes_from_result(result[0] if result else None, "yoloe")
-            fallback_used = False
-            if not dets:
-                print(f"[count] YOLOE found 0 cartons in frame {idx}; "
-                      f"trying YOLO26n fallback")
-                from ultralytics import YOLO
-                fb = YOLO(YOLO26_MODEL).predict(frame, conf=0.10,
-                                                verbose=False)
-                dets = boxes_from_result(fb[0] if fb else None, "yolo26n")
-                fallback_used = True
-            covered, matches, dropped = match_coverages(dets, intervals)
-            seen_cartons |= covered
-            annotate_frame(rgb, dets, intervals, matches, os.path.join(
-                frames_dir, f"frame-{idx}-{wp_name}-annotated.jpg"))
-            frame_logs.append({
-                "index": idx,
-                "waypoint": wp_name,
-                "joints_deg": joints,
-                "frame_shape": list(frame.shape),
-                "raw_frame": os.path.basename(raw_path),
-                "yoloe_fallback_used": fallback_used,
-                "detections": dets,
-                "matches": matches,
-                "dropped_detections": dropped,
-                "covered_cartons": sorted(covered),
-            })
-            print(f"[count] frame {idx}: {len(dets)} detections, "
-                  f"{len(covered)} cartons covered, {len(dropped)} dropped")
+                    result = model.predict(enhance(frame), conf=conf,
+                                           verbose=False)
+                    dets = boxes_from_result(
+                        result[0] if result else None, "yoloe")
+                    fallback_used = False
+                    if not dets:
+                        print(f"[count] YOLOE found 0 cartons in frame "
+                              f"{frame_no}; trying YOLO26n fallback")
+                        from ultralytics import YOLO
+                        fb = YOLO(YOLO26_MODEL).predict(frame, conf=0.10,
+                                                        verbose=False)
+                        dets = boxes_from_result(
+                            fb[0] if fb else None, "yolo26n")
+                        fallback_used = True
+                    covered, matches, dropped = match_coverages(dets, intervals)
+                    seen_cartons |= covered
+                    annotate_frame(rgb, dets, intervals, matches, os.path.join(
+                        frames_dir,
+                        f"frame-p{pose_idx}-{idx}-{wp_name}-annotated.jpg"))
+                    frame_logs.append({
+                        "index": frame_no,
+                        "pose_index": pose_idx,
+                        "pose_x": cam_x,
+                        "waypoint": wp_name,
+                        "joints_deg": joints,
+                        "frame_shape": list(frame.shape),
+                        "raw_frame": os.path.basename(raw_path),
+                        "yoloe_fallback_used": fallback_used,
+                        "detections": dets,
+                        "matches": matches,
+                        "dropped_detections": dropped,
+                        "covered_cartons": sorted(covered),
+                    })
+                    print(f"[count] frame {frame_no}: {len(dets)} "
+                          f"detections, {len(covered)} cartons covered, "
+                          f"{len(dropped)} dropped")
+                    frame_no += 1
+            except SystemExit:
+                raise
+            except Exception as exc:  # noqa: BLE001
+                log["pose_errors"].append(
+                    {"pose_index": pose_idx, "pose_x": cam_x,
+                     "stage": "sweep", "error": repr(exc)})
+                print(f"[count] pose {pose_idx} sweep FAILED: {exc!r}")
+            finally:
+                try:
+                    active = cw.environments.simulations.get_active(
+                        cw.config.environment_id)
+                    if active is not None:
+                        active.stop()
+                        print("[count] simulation stopped")
+                except Exception as exc:  # noqa: BLE001
+                    print(f"[count] sim stop failed (non-fatal): {exc!r}")
+                time.sleep(2)
 
+        if not frame_logs:
+            raise SystemExit("no frames captured in any pose — count failed")
         counted = {}
         for carton_id in seen_cartons:
             carton = next(c for c in data["cartons"] if c["id"] == carton_id)
