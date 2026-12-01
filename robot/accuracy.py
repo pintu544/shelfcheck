@@ -18,8 +18,10 @@ that layout (status "error", not "exact") and the harness moves on.
 
 Outputs (timestamped, L-1):
 - docs/slice2-accuracy-<ts>.json — per-layout results + the accuracy.
-- docs/slice2-accuracy.md — human-readable table (rewritten each run;
-  the JSON is the durable record).
+- docs/slice2-accuracy-<ts>.md — human-readable table for the same run.
+  The summary is written to a timestamped file, never overwriting a
+  committed summary (L-1, QA T-2.6 — the old code rewrote the single
+  docs/slice2-accuracy.md on every run).
 
 Usage:
     robot/.venv/bin/python robot/accuracy.py [--layouts a,b,c]
@@ -182,12 +184,14 @@ def main() -> int:
                              f"L{exc['level']} {exc['zone']})")
     lines.append("")
     lines.append(f"Detail: `docs/slice2-accuracy-{started}.json`.")
-    with open(os.path.join(REPO, "docs", "slice2-accuracy.md"),
-              "w", encoding="utf-8") as f:
+    # L-1: timestamped summary — never overwrite a committed summary.
+    md_path = os.path.join(REPO, "docs", f"slice2-accuracy-{started}.md")
+    with open(md_path, "w", encoding="utf-8") as f:
         f.write("\n".join(lines))
     print(f"[accuracy] {exact}/{total} exact = {accuracy:.0%} "
           f"({'TARGET MET' if accuracy >= TARGET_ACCURACY else 'BELOW TARGET'})")
     print(f"[accuracy] evidence written to {out_path}")
+    print(f"[accuracy] summary written to {md_path}")
     return 0 if accuracy >= TARGET_ACCURACY else 1
 
 

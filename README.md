@@ -55,10 +55,11 @@ Slice 1 done (first arm moving in Playground, 1 Dec 2026). Slice 2 in
 progress: scene decision recorded — code-defined scene, not the Studio
 environment assistant (see `docs/slice2-scene-decision.md`).
 
-Slice 2 status (1 Dec 2026): 5 seeded layouts + scene builds done;
-YOLO count loop exact on the sparse layout (aisle-3-shelf-a, 12/12)
-but **accuracy 1/5 = 20% across the harness — BELOW the 90% target**
-(see `docs/slice2-accuracy.md`). The lower (shadowed) row of dense
-shelves is what YOLO misses; fixes attempted are in
-`docs/slice2-yolo-detection.md`. The claim is not adjusted — 20% is
-what the harness measured.
+Slice 2 status (1 Dec 2026): **accuracy 5/5 = 100% across the harness
+— TARGET MET (≥90%)**, after the T-2.7 wider 4-bay shelf redesign
+(see `docs/slice2-accuracy-20261201T053622Z.md` and
+`docs/slice2-4bay-redesign.md`). Before the redesign the same harness
+measured 1/5 = 20% on the 3.04 m shelf (see `docs/slice2-accuracy.md`);
+the redesign makes layouts easier to count (real gaps) — it is not a
+detector fix, and YOLO's lower-row weakness is unchanged. All 75
+cartons counted exactly (12/18/15/16/14 per layout, 0 misses).

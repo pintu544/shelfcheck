@@ -1,0 +1,58 @@
+{
+  "script": "robot/compare.py",
+  "layout_id": "aisle-5-shelf-a",
+  "started_at_utc": "20261201T054529Z",
+  "count_evidence": "slice2-count-aisle-5-shelf-a-20261201T054415Z.json",
+  "environment_uuid": "0f56263e-de13-48ad-8802-470188f931d7",
+  "compare_table": [
+    {
+      "sku": "SKU-A",
+      "expected": 4,
+      "counted": 4,
+      "variance": 0,
+      "status": "match"
+    },
+    {
+      "sku": "SKU-B",
+      "expected": 3,
+      "counted": 3,
+      "variance": 0,
+      "status": "match"
+    },
+    {
+      "sku": "SKU-C",
+      "expected": 2,
+      "counted": 2,
+      "variance": 0,
+      "status": "match"
+    },
+    {
+      "sku": "SKU-D",
+      "expected": 2,
+      "counted": 2,
+      "variance": 0,
+      "status": "match"
+    },
+    {
+      "sku": "SKU-E",
+      "expected": 2,
+      "counted": 2,
+      "variance": 0,
+      "status": "match"
+    },
+    {
+      "sku": "SKU-F",
+      "expected": 1,
+      "counted": 1,
+      "variance": 0,
+      "status": "match"
+    }
+  ],
+  "expected_total": 14,
+  "counted_total": 14,
+  "variance_total": 0,
+  "exceptions": [],
+  "exception_count": 0,
+  "status": "PASS",
+  "frames_dir": "slice2-frames-aisle-5-shelf-a-20261201T054415Z"
+}

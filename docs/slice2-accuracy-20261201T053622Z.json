@@ -1,0 +1,129 @@
+{
+  "script": "robot/accuracy.py",
+  "started_at_utc": "20261201T053622Z",
+  "finished_at": "20261201T054529Z",
+  "target_accuracy": 0.9,
+  "layouts_audited": 5,
+  "layouts_exact": 5,
+  "accuracy": 1.0,
+  "target_met": true,
+  "results": [
+    {
+      "layout_id": "aisle-3-shelf-a",
+      "started_at_utc": "20261201T053622Z",
+      "scene_built": true,
+      "count_evidence": "slice2-count-aisle-3-shelf-a-20261201T053655Z.json",
+      "counted": {
+        "SKU-A": 6,
+        "SKU-C": 2,
+        "SKU-B": 4
+      },
+      "expected": {
+        "SKU-A": 6,
+        "SKU-B": 4,
+        "SKU-C": 2
+      },
+      "cartons_missed": [],
+      "compare_evidence": "slice2-compare-aisle-3-shelf-a-20261201T053828Z.json",
+      "status": "exact",
+      "exceptions": [],
+      "finished_at": "20261201T053828Z"
+    },
+    {
+      "layout_id": "aisle-3-shelf-b",
+      "started_at_utc": "20261201T053828Z",
+      "scene_built": true,
+      "count_evidence": "slice2-count-aisle-3-shelf-b-20261201T053901Z.json",
+      "counted": {
+        "SKU-C": 4,
+        "SKU-B": 6,
+        "SKU-A": 8
+      },
+      "expected": {
+        "SKU-A": 8,
+        "SKU-B": 6,
+        "SKU-C": 4
+      },
+      "cartons_missed": [],
+      "compare_evidence": "slice2-compare-aisle-3-shelf-b-20261201T054014Z.json",
+      "status": "exact",
+      "exceptions": [],
+      "finished_at": "20261201T054014Z"
+    },
+    {
+      "layout_id": "aisle-3-shelf-c",
+      "started_at_utc": "20261201T054014Z",
+      "scene_built": true,
+      "count_evidence": "slice2-count-aisle-3-shelf-c-20261201T054045Z.json",
+      "counted": {
+        "SKU-A": 6,
+        "SKU-D": 2,
+        "SKU-B": 4,
+        "SKU-C": 3
+      },
+      "expected": {
+        "SKU-A": 6,
+        "SKU-B": 4,
+        "SKU-C": 3,
+        "SKU-D": 2
+      },
+      "cartons_missed": [],
+      "compare_evidence": "slice2-compare-aisle-3-shelf-c-20261201T054159Z.json",
+      "status": "exact",
+      "exceptions": [],
+      "finished_at": "20261201T054159Z"
+    },
+    {
+      "layout_id": "aisle-4-shelf-a",
+      "started_at_utc": "20261201T054159Z",
+      "scene_built": true,
+      "count_evidence": "slice2-count-aisle-4-shelf-a-20261201T054232Z.json",
+      "counted": {
+        "SKU-E": 2,
+        "SKU-A": 5,
+        "SKU-D": 2,
+        "SKU-B": 4,
+        "SKU-C": 3
+      },
+      "expected": {
+        "SKU-A": 5,
+        "SKU-B": 4,
+        "SKU-C": 3,
+        "SKU-D": 2,
+        "SKU-E": 2
+      },
+      "cartons_missed": [],
+      "compare_evidence": "slice2-compare-aisle-4-shelf-a-20261201T054346Z.json",
+      "status": "exact",
+      "exceptions": [],
+      "finished_at": "20261201T054346Z"
+    },
+    {
+      "layout_id": "aisle-5-shelf-a",
+      "started_at_utc": "20261201T054346Z",
+      "scene_built": true,
+      "count_evidence": "slice2-count-aisle-5-shelf-a-20261201T054415Z.json",
+      "counted": {
+        "SKU-B": 3,
+        "SKU-A": 4,
+        "SKU-D": 2,
+        "SKU-E": 2,
+        "SKU-F": 1,
+        "SKU-C": 2
+      },
+      "expected": {
+        "SKU-A": 4,
+        "SKU-B": 3,
+        "SKU-C": 2,
+        "SKU-D": 2,
+        "SKU-E": 2,
+        "SKU-F": 1
+      },
+      "cartons_missed": [],
+      "compare_evidence": "slice2-compare-aisle-5-shelf-a-20261201T054529Z.json",
+      "status": "exact",
+      "exceptions": [],
+      "finished_at": "20261201T054529Z"
+    }
+  ]
+}
