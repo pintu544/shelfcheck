@@ -63,6 +63,40 @@ A corrupted copy (wrong zone + two cartons 0.01 m apart) fails as
 expected: zone mismatch and the 0.28 m spacing violation are both
 reported, exit 1. The validator is not a rubber stamp.
 
+## 4-bay redesign — T-2.7 fix pass (1 Dec 2026)
+
+QA (T-2.6) measured accuracy 20% (1/5) vs the 90% target; Pintu
+chose the wider-shelf redesign over fine-tuning YOLO or a
+classical-CV detector. The shelf is now **4.04 m wide, 4 bays**
+(`shelf_array` bays 4 × bay_width 1.0 m; was 3 bays / 3.04 m), 2
+levels, depth 0.5 m, height 1.3 m, level_z L1 0.42 / L2 1.02
+unchanged. Zones are now **4 per level** (`left | centre-left |
+centre-right | right` = quarters of the width).
+
+Placement rule (new): cartons spread across the usable width with
+0.12 m edge margins and **equal wall-to-wall gaps per level**.
+Counts and SKUs are UNCHANGED (12/18/15/16/14 cartons;
+3/3/4/5/6 SKUs; same per-SKU quantities, scales and left-to-right
+order) — only x positions and zones moved.
+
+| Layout | Gap L1 | Gap L2 | Was (densest) |
+|--------|-------:|-------:|--------------:|
+| aisle-3-shelf-a | 0.434 m | 0.434 m | ~0.26 m |
+| aisle-3-shelf-b | 0.241 m | **0.102 m** | ~0.015 m |
+| aisle-3-shelf-c | 0.234 m | 0.329 m | ~0.26 m |
+| aisle-4-shelf-a | 0.250 m | 0.237 m | ~0.24 m |
+| aisle-5-shelf-a | 0.332 m | 0.335 m | ~0.29 m |
+
+All 5 re-validate PASS. The camera consequence: a 4.04 m shelf does
+not fit the single count pose's frame (640 px ≈ 2.96 m of shelf),
+so the count loop runs **two poses** (camera x −1.01 / +1.01 m, same
+y −2.2, z 1.15, yaw 90) with a per-pose recalibrated pixel map — see
+`docs/slice2-4bay-redesign.md`.
+
+Trade-off (recorded in DESIGN.md): the redesign makes the layouts
+easier to count (real gaps); it does NOT fix YOLO's lower-row
+weakness.
+
 ## Asset change — generic-box is Playground-only (1 Dec 2026)
 
 D/E/F were originally the `cyberwave/generic-box` asset. The accuracy
