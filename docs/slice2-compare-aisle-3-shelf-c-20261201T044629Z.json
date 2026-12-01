@@ -1,0 +1,101 @@
+{
+  "script": "robot/compare.py",
+  "layout_id": "aisle-3-shelf-c",
+  "started_at_utc": "20261201T044629Z",
+  "count_evidence": "slice2-count-aisle-3-shelf-c-20261201T044551Z.json",
+  "environment_uuid": "d29d918c-ab12-493f-9918-4c265eeb7258",
+  "compare_table": [
+    {
+      "sku": "SKU-A",
+      "expected": 6,
+      "counted": 5,
+      "variance": -1,
+      "status": "short"
+    },
+    {
+      "sku": "SKU-B",
+      "expected": 4,
+      "counted": 3,
+      "variance": -1,
+      "status": "short"
+    },
+    {
+      "sku": "SKU-C",
+      "expected": 3,
+      "counted": 1,
+      "variance": -2,
+      "status": "short"
+    },
+    {
+      "sku": "SKU-D",
+      "expected": 2,
+      "counted": 2,
+      "variance": 0,
+      "status": "match"
+    }
+  ],
+  "expected_total": 15,
+  "counted_total": 11,
+  "variance_total": -4,
+  "exceptions": [
+    {
+      "carton_id": "C-003",
+      "sku": "SKU-A",
+      "level": 1,
+      "zone": "left",
+      "shelf_x_m": 0.65,
+      "reason": "not detected in any frame (no YOLO detection covered its predicted interval)",
+      "evidence_frames": [
+        "frame-0-pan-left.jpg",
+        "frame-1-pan-centre.jpg",
+        "frame-2-pan-right.jpg"
+      ],
+      "evidence_frames_dir": "slice2-frames-aisle-3-shelf-c-20261201T044551Z"
+    },
+    {
+      "carton_id": "C-005",
+      "sku": "SKU-B",
+      "level": 1,
+      "zone": "centre",
+      "shelf_x_m": 1.232,
+      "reason": "not detected in any frame (no YOLO detection covered its predicted interval)",
+      "evidence_frames": [
+        "frame-0-pan-left.jpg",
+        "frame-1-pan-centre.jpg",
+        "frame-2-pan-right.jpg"
+      ],
+      "evidence_frames_dir": "slice2-frames-aisle-3-shelf-c-20261201T044551Z"
+    },
+    {
+      "carton_id": "C-006",
+      "sku": "SKU-C",
+      "level": 1,
+      "zone": "centre",
+      "shelf_x_m": 1.559,
+      "reason": "not detected in any frame (no YOLO detection covered its predicted interval)",
+      "evidence_frames": [
+        "frame-0-pan-left.jpg",
+        "frame-1-pan-centre.jpg",
+        "frame-2-pan-right.jpg"
+      ],
+      "evidence_frames_dir": "slice2-frames-aisle-3-shelf-c-20261201T044551Z"
+    },
+    {
+      "carton_id": "C-007",
+      "sku": "SKU-C",
+      "level": 1,
+      "zone": "centre",
+      "shelf_x_m": 1.91,
+      "reason": "not detected in any frame (no YOLO detection covered its predicted interval)",
+      "evidence_frames": [
+        "frame-0-pan-left.jpg",
+        "frame-1-pan-centre.jpg",
+        "frame-2-pan-right.jpg"
+      ],
+      "evidence_frames_dir": "slice2-frames-aisle-3-shelf-c-20261201T044551Z"
+    }
+  ],
+  "exception_count": 4,
+  "status": "FAIL",
+  "frames_dir": "slice2-frames-aisle-3-shelf-c-20261201T044551Z"
+}

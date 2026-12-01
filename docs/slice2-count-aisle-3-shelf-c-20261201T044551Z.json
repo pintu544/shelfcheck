@@ -1,0 +1,922 @@
+{
+  "script": "robot/count_loop.py",
+  "layout_id": "aisle-3-shelf-c",
+  "started_at_utc": "20261201T044551Z",
+  "environment_uuid": "d29d918c-ab12-493f-9918-4c265eeb7258",
+  "count_pose": [
+    0.0,
+    -2.2,
+    1.15
+  ],
+  "count_yaw_deg": 90,
+  "x_map": {
+    "a": 216.2,
+    "b": 317.8
+  },
+  "y_band_split": 256,
+  "overlap_min": 0.4,
+  "yoloe_model": "yoloe-11s-seg.pt",
+  "yoloe_prompts": [
+    "box",
+    "cardboard box",
+    "open box",
+    "carton",
+    "cardboard carton"
+  ],
+  "yolo26_fallback_model": "yolo26n.pt",
+  "conf": 0.05,
+  "frames": [
+    {
+      "index": 0,
+      "waypoint": "pan-left",
+      "joints_deg": {
+        "_1": -40.0,
+        "_2": 20.64,
+        "_3": -14.61,
+        "_4": 25.0,
+        "_5": 0.0,
+        "_6": -0.0
+      },
+      "frame_shape": [
+        360,
+        640,
+        3
+      ],
+      "raw_frame": "frame-0-pan-left.jpg",
+      "yoloe_fallback_used": false,
+      "detections": [
+        {
+          "model": "yoloe",
+          "bbox_xyxy": [
+            219.6,
+            185.7,
+            288.4,
+            213.3
+          ],
+          "conf": 0.178,
+          "cx": 254.0,
+          "cy": 199.5,
+          "w": 68.8,
+          "h": 27.5
+        },
+        {
+          "model": "yoloe",
+          "bbox_xyxy": [
+            289.7,
+            182.3,
+            367.7,
+            213.8
+          ],
+          "conf": 0.17,
+          "cx": 328.7,
+          "cy": 198.1,
+          "w": 78.0,
+          "h": 31.5
+        },
+        {
+          "model": "yoloe",
+          "bbox_xyxy": [
+            370.8,
+            193.8,
+            418.8,
+            213.2
+          ],
+          "conf": 0.144,
+          "cx": 394.8,
+          "cy": 203.5,
+          "w": 48.0,
+          "h": 19.4
+        },
+        {
+          "model": "yoloe",
+          "bbox_xyxy": [
+            40.7,
+            189.9,
+            95.1,
+            213.3
+          ],
+          "conf": 0.117,
+          "cx": 67.9,
+          "cy": 201.6,
+          "w": 54.4,
+          "h": 23.3
+        },
+        {
+          "model": "yoloe",
+          "bbox_xyxy": [
+            587.7,
+            146.5,
+            640.0,
+            215.3
+          ],
+          "conf": 0.105,
+          "cx": 613.8,
+          "cy": 180.9,
+          "w": 52.3,
+          "h": 68.8
+        },
+        {
+          "model": "yoloe",
+          "bbox_xyxy": [
+            153.3,
+            186.2,
+            187.9,
+            213.9
+          ],
+          "conf": 0.097,
+          "cx": 170.6,
+          "cy": 200.1,
+          "w": 34.6,
+          "h": 27.7
+        },
+        {
+          "model": "yoloe",
+          "bbox_xyxy": [
+            0.0,
+            148.6,
+            52.0,
+            190.7
+          ],
+          "conf": 0.097,
+          "cx": 26.0,
+          "cy": 169.7,
+          "w": 52.0,
+          "h": 42.0
+        },
+        {
+          "model": "yoloe",
+          "bbox_xyxy": [
+            0.0,
+            190.1,
+            38.8,
+            213.6
+          ],
+          "conf": 0.092,
+          "cx": 19.4,
+          "cy": 201.9,
+          "w": 38.8,
+          "h": 23.6
+        },
+        {
+          "model": "yoloe",
+          "bbox_xyxy": [
+            96.9,
+            189.5,
+            153.5,
+            213.1
+          ],
+          "conf": 0.073,
+          "cx": 125.2,
+          "cy": 201.3,
+          "w": 56.6,
+          "h": 23.6
+        },
+        {
+          "model": "yoloe",
+          "bbox_xyxy": [
+            452.3,
+            318.1,
+            496.2,
+            346.1
+          ],
+          "conf": 0.054,
+          "cx": 474.2,
+          "cy": 332.1,
+          "w": 43.8,
+          "h": 28.0
+        },
+        {
+          "model": "yoloe",
+          "bbox_xyxy": [
+            24.1,
+            308.8,
+            66.5,
+            325.0
+          ],
+          "conf": 0.052,
+          "cx": 45.3,
+          "cy": 316.9,
+          "w": 42.4,
+          "h": 16.1
+        }
+      ],
+      "matches": [
+        {
+          "det": 0,
+          "carton_id": "C-013",
+          "overlap_frac": 1.0
+        },
+        {
+          "det": 1,
+          "carton_id": "C-014",
+          "overlap_frac": 1.0
+        },
+        {
+          "det": 2,
+          "carton_id": "C-015",
+          "overlap_frac": 1.0
+        },
+        {
+          "det": 3,
+          "carton_id": "C-010",
+          "overlap_frac": 0.9
+        },
+        {
+          "det": 5,
+          "carton_id": "C-012",
+          "overlap_frac": 0.47
+        },
+        {
+          "det": 6,
+          "carton_id": "C-009",
+          "overlap_frac": 0.87
+        },
+        {
+          "det": 7,
+          "carton_id": "C-009",
+          "overlap_frac": 0.75
+        },
+        {
+          "det": 8,
+          "carton_id": "C-011",
+          "overlap_frac": 0.96
+        },
+        {
+          "det": 9,
+          "carton_id": "C-008",
+          "overlap_frac": 0.9
+        },
+        {
+          "det": 10,
+          "carton_id": "C-001",
+          "overlap_frac": 0.41
+        }
+      ],
+      "dropped_detections": [
+        {
+          "det": 4,
+          "reason": "no carton covered",
+          "bbox_xyxy": [
+            587.7,
+            146.5,
+            640.0,
+            215.3
+          ]
+        }
+      ],
+      "covered_cartons": [
+        "C-001",
+        "C-008",
+        "C-009",
+        "C-010",
+        "C-011",
+        "C-012",
+        "C-013",
+        "C-014",
+        "C-015"
+      ]
+    },
+    {
+      "index": 1,
+      "waypoint": "pan-centre",
+      "joints_deg": {
+        "_1": 0.0,
+        "_2": 19.57,
+        "_3": -15.27,
+        "_4": 24.84,
+        "_5": 0.0,
+        "_6": 0.04
+      },
+      "frame_shape": [
+        360,
+        640,
+        3
+      ],
+      "raw_frame": "frame-1-pan-centre.jpg",
+      "yoloe_fallback_used": false,
+      "detections": [
+        {
+          "model": "yoloe",
+          "bbox_xyxy": [
+            289.7,
+            182.3,
+            367.7,
+            213.8
+          ],
+          "conf": 0.177,
+          "cx": 328.7,
+          "cy": 198.1,
+          "w": 78.0,
+          "h": 31.5
+        },
+        {
+          "model": "yoloe",
+          "bbox_xyxy": [
+            219.6,
+            185.7,
+            288.4,
+            213.3
+          ],
+          "conf": 0.177,
+          "cx": 254.0,
+          "cy": 199.5,
+          "w": 68.8,
+          "h": 27.6
+        },
+        {
+          "model": "yoloe",
+          "bbox_xyxy": [
+            370.8,
+            193.8,
+            418.8,
+            213.2
+          ],
+          "conf": 0.146,
+          "cx": 394.8,
+          "cy": 203.5,
+          "w": 48.0,
+          "h": 19.4
+        },
+        {
+          "model": "yoloe",
+          "bbox_xyxy": [
+            40.7,
+            189.9,
+            95.1,
+            213.3
+          ],
+          "conf": 0.119,
+          "cx": 67.9,
+          "cy": 201.6,
+          "w": 54.4,
+          "h": 23.3
+        },
+        {
+          "model": "yoloe",
+          "bbox_xyxy": [
+            0.0,
+            148.6,
+            52.0,
+            190.7
+          ],
+          "conf": 0.1,
+          "cx": 26.0,
+          "cy": 169.7,
+          "w": 52.0,
+          "h": 42.0
+        },
+        {
+          "model": "yoloe",
+          "bbox_xyxy": [
+            153.3,
+            186.2,
+            187.9,
+            213.9
+          ],
+          "conf": 0.097,
+          "cx": 170.6,
+          "cy": 200.1,
+          "w": 34.6,
+          "h": 27.7
+        },
+        {
+          "model": "yoloe",
+          "bbox_xyxy": [
+            0.0,
+            190.1,
+            38.8,
+            213.6
+          ],
+          "conf": 0.095,
+          "cx": 19.4,
+          "cy": 201.9,
+          "w": 38.8,
+          "h": 23.6
+        },
+        {
+          "model": "yoloe",
+          "bbox_xyxy": [
+            96.9,
+            189.5,
+            153.5,
+            213.1
+          ],
+          "conf": 0.074,
+          "cx": 125.2,
+          "cy": 201.3,
+          "w": 56.6,
+          "h": 23.6
+        },
+        {
+          "model": "yoloe",
+          "bbox_xyxy": [
+            452.3,
+            318.1,
+            496.2,
+            346.1
+          ],
+          "conf": 0.072,
+          "cx": 474.2,
+          "cy": 332.1,
+          "w": 43.8,
+          "h": 28.1
+        },
+        {
+          "model": "yoloe",
+          "bbox_xyxy": [
+            24.1,
+            308.8,
+            66.5,
+            325.0
+          ],
+          "conf": 0.054,
+          "cx": 45.3,
+          "cy": 316.9,
+          "w": 42.4,
+          "h": 16.1
+        },
+        {
+          "model": "yoloe",
+          "bbox_xyxy": [
+            41.0,
+            325.5,
+            95.1,
+            347.4
+          ],
+          "conf": 0.05,
+          "cx": 68.0,
+          "cy": 336.4,
+          "w": 54.1,
+          "h": 21.9
+        },
+        {
+          "model": "yoloe",
+          "bbox_xyxy": [
+            153.4,
+            322.9,
+            187.4,
+            349.4
+          ],
+          "conf": 0.05,
+          "cx": 170.4,
+          "cy": 336.2,
+          "w": 34.0,
+          "h": 26.5
+        }
+      ],
+      "matches": [
+        {
+          "det": 0,
+          "carton_id": "C-014",
+          "overlap_frac": 1.0
+        },
+        {
+          "det": 1,
+          "carton_id": "C-013",
+          "overlap_frac": 1.0
+        },
+        {
+          "det": 2,
+          "carton_id": "C-015",
+          "overlap_frac": 1.0
+        },
+        {
+          "det": 3,
+          "carton_id": "C-010",
+          "overlap_frac": 0.9
+        },
+        {
+          "det": 4,
+          "carton_id": "C-009",
+          "overlap_frac": 0.87
+        },
+        {
+          "det": 5,
+          "carton_id": "C-012",
+          "overlap_frac": 0.47
+        },
+        {
+          "det": 6,
+          "carton_id": "C-009",
+          "overlap_frac": 0.75
+        },
+        {
+          "det": 7,
+          "carton_id": "C-011",
+          "overlap_frac": 0.96
+        },
+        {
+          "det": 8,
+          "carton_id": "C-008",
+          "overlap_frac": 0.9
+        },
+        {
+          "det": 9,
+          "carton_id": "C-001",
+          "overlap_frac": 0.41
+        },
+        {
+          "det": 10,
+          "carton_id": "C-002",
+          "overlap_frac": 0.9
+        },
+        {
+          "det": 11,
+          "carton_id": "C-004",
+          "overlap_frac": 0.46
+        }
+      ],
+      "dropped_detections": [],
+      "covered_cartons": [
+        "C-001",
+        "C-002",
+        "C-004",
+        "C-008",
+        "C-009",
+        "C-010",
+        "C-011",
+        "C-012",
+        "C-013",
+        "C-014",
+        "C-015"
+      ]
+    },
+    {
+      "index": 2,
+      "waypoint": "pan-right",
+      "joints_deg": {
+        "_1": 40.0,
+        "_2": 20.64,
+        "_3": -14.61,
+        "_4": 25.0,
+        "_5": 0.0,
+        "_6": -0.0
+      },
+      "frame_shape": [
+        360,
+        640,
+        3
+      ],
+      "raw_frame": "frame-2-pan-right.jpg",
+      "yoloe_fallback_used": false,
+      "detections": [
+        {
+          "model": "yoloe",
+          "bbox_xyxy": [
+            289.6,
+            182.3,
+            367.7,
+            213.8
+          ],
+          "conf": 0.181,
+          "cx": 328.7,
+          "cy": 198.1,
+          "w": 78.0,
+          "h": 31.5
+        },
+        {
+          "model": "yoloe",
+          "bbox_xyxy": [
+            219.7,
+            185.7,
+            288.4,
+            213.3
+          ],
+          "conf": 0.178,
+          "cx": 254.1,
+          "cy": 199.5,
+          "w": 68.7,
+          "h": 27.6
+        },
+        {
+          "model": "yoloe",
+          "bbox_xyxy": [
+            370.9,
+            193.7,
+            418.8,
+            213.2
+          ],
+          "conf": 0.143,
+          "cx": 394.8,
+          "cy": 203.5,
+          "w": 47.9,
+          "h": 19.4
+        },
+        {
+          "model": "yoloe",
+          "bbox_xyxy": [
+            40.7,
+            189.9,
+            95.1,
+            213.3
+          ],
+          "conf": 0.122,
+          "cx": 67.9,
+          "cy": 201.6,
+          "w": 54.4,
+          "h": 23.3
+        },
+        {
+          "model": "yoloe",
+          "bbox_xyxy": [
+            0.0,
+            148.7,
+            52.0,
+            190.7
+          ],
+          "conf": 0.103,
+          "cx": 26.0,
+          "cy": 169.7,
+          "w": 52.0,
+          "h": 42.0
+        },
+        {
+          "model": "yoloe",
+          "bbox_xyxy": [
+            0.0,
+            190.0,
+            38.9,
+            213.6
+          ],
+          "conf": 0.101,
+          "cx": 19.4,
+          "cy": 201.8,
+          "w": 38.8,
+          "h": 23.6
+        },
+        {
+          "model": "yoloe",
+          "bbox_xyxy": [
+            153.3,
+            186.2,
+            187.9,
+            213.9
+          ],
+          "conf": 0.1,
+          "cx": 170.6,
+          "cy": 200.1,
+          "w": 34.6,
+          "h": 27.7
+        },
+        {
+          "model": "yoloe",
+          "bbox_xyxy": [
+            452.3,
+            318.0,
+            496.2,
+            346.2
+          ],
+          "conf": 0.084,
+          "cx": 474.3,
+          "cy": 332.1,
+          "w": 43.8,
+          "h": 28.2
+        },
+        {
+          "model": "yoloe",
+          "bbox_xyxy": [
+            96.9,
+            189.5,
+            153.5,
+            213.1
+          ],
+          "conf": 0.08,
+          "cx": 125.2,
+          "cy": 201.3,
+          "w": 56.6,
+          "h": 23.6
+        },
+        {
+          "model": "yoloe",
+          "bbox_xyxy": [
+            153.4,
+            322.9,
+            187.4,
+            349.4
+          ],
+          "conf": 0.057,
+          "cx": 170.4,
+          "cy": 336.2,
+          "w": 34.0,
+          "h": 26.5
+        },
+        {
+          "model": "yoloe",
+          "bbox_xyxy": [
+            24.1,
+            308.8,
+            66.5,
+            325.0
+          ],
+          "conf": 0.056,
+          "cx": 45.3,
+          "cy": 316.9,
+          "w": 42.4,
+          "h": 16.1
+        },
+        {
+          "model": "yoloe",
+          "bbox_xyxy": [
+            41.0,
+            325.5,
+            95.1,
+            347.4
+          ],
+          "conf": 0.054,
+          "cx": 68.1,
+          "cy": 336.4,
+          "w": 54.1,
+          "h": 21.9
+        }
+      ],
+      "matches": [
+        {
+          "det": 0,
+          "carton_id": "C-014",
+          "overlap_frac": 1.0
+        },
+        {
+          "det": 1,
+          "carton_id": "C-013",
+          "overlap_frac": 1.0
+        },
+        {
+          "det": 2,
+          "carton_id": "C-015",
+          "overlap_frac": 1.0
+        },
+        {
+          "det": 3,
+          "carton_id": "C-010",
+          "overlap_frac": 0.9
+        },
+        {
+          "det": 4,
+          "carton_id": "C-009",
+          "overlap_frac": 0.87
+        },
+        {
+          "det": 5,
+          "carton_id": "C-009",
+          "overlap_frac": 0.75
+        },
+        {
+          "det": 6,
+          "carton_id": "C-012",
+          "overlap_frac": 0.47
+        },
+        {
+          "det": 7,
+          "carton_id": "C-008",
+          "overlap_frac": 0.9
+        },
+        {
+          "det": 8,
+          "carton_id": "C-011",
+          "overlap_frac": 0.96
+        },
+        {
+          "det": 9,
+          "carton_id": "C-004",
+          "overlap_frac": 0.46
+        },
+        {
+          "det": 10,
+          "carton_id": "C-001",
+          "overlap_frac": 0.41
+        },
+        {
+          "det": 11,
+          "carton_id": "C-002",
+          "overlap_frac": 0.9
+        }
+      ],
+      "dropped_detections": [],
+      "covered_cartons": [
+        "C-001",
+        "C-002",
+        "C-004",
+        "C-008",
+        "C-009",
+        "C-010",
+        "C-011",
+        "C-012",
+        "C-013",
+        "C-014",
+        "C-015"
+      ]
+    }
+  ],
+  "expected": {
+    "SKU-A": 6,
+    "SKU-B": 4,
+    "SKU-C": 3,
+    "SKU-D": 2
+  },
+  "predicted_intervals": {
+    "C-001": [
+      1,
+      -6.5,
+      45.4
+    ],
+    "C-002": [
+      1,
+      48.6,
+      100.5
+    ],
+    "C-003": [
+      1,
+      103.8,
+      155.7
+    ],
+    "C-004": [
+      1,
+      158.9,
+      221.2
+    ],
+    "C-005": [
+      1,
+      224.4,
+      286.7
+    ],
+    "C-006": [
+      1,
+      289.9,
+      362.6
+    ],
+    "C-007": [
+      1,
+      365.8,
+      438.4
+    ],
+    "C-008": [
+      1,
+      448.2,
+      489.7
+    ],
+    "C-009": [
+      2,
+      -6.5,
+      45.4
+    ],
+    "C-010": [
+      2,
+      48.6,
+      100.5
+    ],
+    "C-011": [
+      2,
+      103.8,
+      155.7
+    ],
+    "C-012": [
+      2,
+      158.9,
+      221.2
+    ],
+    "C-013": [
+      2,
+      224.4,
+      286.7
+    ],
+    "C-014": [
+      2,
+      289.9,
+      362.6
+    ],
+    "C-015": [
+      2,
+      372.3,
+      413.8
+    ]
+  },
+  "counted": {
+    "SKU-D": 2,
+    "SKU-A": 5,
+    "SKU-B": 3,
+    "SKU-C": 1
+  },
+  "counted_total": 11,
+  "expected_total": 15,
+  "cartons_seen": [
+    "C-001",
+    "C-002",
+    "C-004",
+    "C-008",
+    "C-009",
+    "C-010",
+    "C-011",
+    "C-012",
+    "C-013",
+    "C-014",
+    "C-015"
+  ],
+  "cartons_missed": [
+    "C-003",
+    "C-005",
+    "C-006",
+    "C-007"
+  ],
+  "exact": false,
+  "finished_at": "20261201T044628Z"
+}
