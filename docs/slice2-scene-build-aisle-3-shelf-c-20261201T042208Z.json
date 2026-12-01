@@ -1,0 +1,177 @@
+{
+  "script": "robot/build_scene.py",
+  "layout_id": "aisle-3-shelf-c",
+  "started_at_utc": "20261201T042239Z",
+  "environment_uuid": "3671e063-cbd1-4375-9c2e-f900a3ce28eb",
+  "environment_name": "shelfcheck-aisle-3-shelf-c",
+  "primitives": {},
+  "arm": "GripperJointTwin(uuid='4e0b4302-74d3-479f-9a91-0bbfebc71ad6', name='so101-arm')",
+  "camera": "CameraTwin(uuid='8e7f4321-b978-42d6-8448-fb9218bb209c', name='shelf-camera', sensors=['rgb'])",
+  "cartons_placed": [
+    {
+      "id": "C-001",
+      "sku": "SKU-A",
+      "center": [
+        -1.38,
+        -0.65,
+        0.469
+      ],
+      "scale": 0.75,
+      "twin": "Twin(uuid='2fc4fba1-2c23-4af4-8e51-70f1882c1bf0', name='C-001')"
+    },
+    {
+      "id": "C-002",
+      "sku": "SKU-A",
+      "center": [
+        -1.125,
+        -0.65,
+        0.469
+      ],
+      "scale": 0.75,
+      "twin": "Twin(uuid='4e506951-8f9f-4d3c-9006-0c660bdce29a', name='C-002')"
+    },
+    {
+      "id": "C-003",
+      "sku": "SKU-A",
+      "center": [
+        -0.87,
+        -0.65,
+        0.469
+      ],
+      "scale": 0.75,
+      "twin": "Twin(uuid='868677be-3636-4eff-8770-12d4d042cb3b', name='C-003')"
+    },
+    {
+      "id": "C-004",
+      "sku": "SKU-B",
+      "center": [
+        -0.591,
+        -0.65,
+        0.478
+      ],
+      "scale": 0.9,
+      "twin": "Twin(uuid='8f4f2d8d-9da6-448d-8520-9e3713ec11c4', name='C-004')"
+    },
+    {
+      "id": "C-005",
+      "sku": "SKU-B",
+      "center": [
+        -0.288,
+        -0.65,
+        0.478
+      ],
+      "scale": 0.9,
+      "twin": "Twin(uuid='7b4498b9-c8e1-4b44-8627-69a861a493dc', name='C-005')"
+    },
+    {
+      "id": "C-006",
+      "sku": "SKU-C",
+      "center": [
+        0.039,
+        -0.65,
+        0.488
+      ],
+      "scale": 1.05,
+      "twin": "Twin(uuid='6501a170-7748-4083-8924-d892855116c3', name='C-006')"
+    },
+    {
+      "id": "C-007",
+      "sku": "SKU-C",
+      "center": [
+        0.39,
+        -0.65,
+        0.488
+      ],
+      "scale": 1.05,
+      "twin": "Twin(uuid='a12fb9d5-1dd7-4050-8cd1-928e62edc809', name='C-007')"
+    },
+    {
+      "id": "C-008",
+      "sku": "SKU-D",
+      "center": [
+        0.699,
+        -0.65,
+        0.498
+      ],
+      "scale": 0.6,
+      "twin": "Twin(uuid='ddcf2b2d-7a1a-4929-aa0d-33ae2ec51f90', name='C-008')"
+    },
+    {
+      "id": "C-009",
+      "sku": "SKU-A",
+      "center": [
+        -1.38,
+        -0.65,
+        1.069
+      ],
+      "scale": 0.75,
+      "twin": "Twin(uuid='ea82cad7-1e13-42af-ad01-bb3f3367d631', name='C-009')"
+    },
+    {
+      "id": "C-010",
+      "sku": "SKU-A",
+      "center": [
+        -1.125,
+        -0.65,
+        1.069
+      ],
+      "scale": 0.75,
+      "twin": "Twin(uuid='efbc8c18-9d4d-4faf-a510-fd1dbfc0c480', name='C-010')"
+    },
+    {
+      "id": "C-011",
+      "sku": "SKU-A",
+      "center": [
+        -0.87,
+        -0.65,
+        1.069
+      ],
+      "scale": 0.75,
+      "twin": "Twin(uuid='71ffa62b-af72-4e82-87a3-71a45170c173', name='C-011')"
+    },
+    {
+      "id": "C-012",
+      "sku": "SKU-B",
+      "center": [
+        -0.591,
+        -0.65,
+        1.079
+      ],
+      "scale": 0.9,
+      "twin": "Twin(uuid='ca09980b-dd47-4d08-afb4-d801c5ad8e6b', name='C-012')"
+    },
+    {
+      "id": "C-013",
+      "sku": "SKU-B",
+      "center": [
+        -0.288,
+        -0.65,
+        1.079
+      ],
+      "scale": 0.9,
+      "twin": "Twin(uuid='91be6539-8801-4786-8f60-38c3c552c5a9', name='C-013')"
+    },
+    {
+      "id": "C-014",
+      "sku": "SKU-C",
+      "center": [
+        0.039,
+        -0.65,
+        1.088
+      ],
+      "scale": 1.05,
+      "twin": "Twin(uuid='c353dd2c-1252-4927-b3cd-56250459275c', name='C-014')"
+    },
+    {
+      "id": "C-015",
+      "sku": "SKU-D",
+      "center": [
+        0.348,
+        -0.65,
+        1.098
+      ],
+      "scale": 0.6,
+      "twin": "Twin(uuid='f1a16211-71d4-4fbc-ab32-ddd28248bdb9', name='C-015')"
+    }
+  ]
+}

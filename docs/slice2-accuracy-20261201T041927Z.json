@@ -1,0 +1,230 @@
+{
+  "script": "robot/accuracy.py",
+  "started_at_utc": "20261201T041927Z",
+  "finished_at": "20261201T042401Z",
+  "target_accuracy": 0.9,
+  "layouts_audited": 5,
+  "layouts_exact": 1,
+  "accuracy": 0.2,
+  "target_met": false,
+  "results": [
+    {
+      "layout_id": "aisle-3-shelf-a",
+      "started_at_utc": "20261201T041927Z",
+      "scene_built": true,
+      "count_evidence": "slice2-count-aisle-3-shelf-a-20261201T041957Z.json",
+      "counted": {
+        "SKU-A": 6,
+        "SKU-B": 4,
+        "SKU-C": 2
+      },
+      "expected": {
+        "SKU-A": 6,
+        "SKU-B": 4,
+        "SKU-C": 2
+      },
+      "cartons_missed": [],
+      "compare_evidence": "slice2-compare-aisle-3-shelf-a-20261201T042049Z.json",
+      "status": "exact",
+      "exceptions": [],
+      "finished_at": "20261201T042049Z"
+    },
+    {
+      "layout_id": "aisle-3-shelf-b",
+      "started_at_utc": "20261201T042049Z",
+      "scene_built": true,
+      "count_evidence": "slice2-count-aisle-3-shelf-b-20261201T042127Z.json",
+      "counted": {
+        "SKU-C": 3,
+        "SKU-B": 3,
+        "SKU-A": 2
+      },
+      "expected": {
+        "SKU-A": 8,
+        "SKU-B": 6,
+        "SKU-C": 4
+      },
+      "cartons_missed": [
+        "C-001",
+        "C-002",
+        "C-003",
+        "C-004",
+        "C-005",
+        "C-006",
+        "C-007",
+        "C-008",
+        "C-011",
+        "C-015"
+      ],
+      "compare_evidence": "slice2-compare-aisle-3-shelf-b-20261201T042208Z.json",
+      "status": "mismatch",
+      "exceptions": [
+        {
+          "carton_id": "C-001",
+          "sku": "SKU-A",
+          "level": 1,
+          "zone": "left",
+          "shelf_x_m": 0.14,
+          "reason": "not detected in any frame (no YOLO detection covered its predicted interval)",
+          "evidence_frames": [
+            "frame-0-pan-left.jpg",
+            "frame-1-pan-centre.jpg",
+            "frame-2-pan-right.jpg"
+          ],
+          "evidence_frames_dir": "slice2-frames-aisle-3-shelf-b-20261201T042127Z"
+        },
+        {
+          "carton_id": "C-002",
+          "sku": "SKU-A",
+          "level": 1,
+          "zone": "left",
+          "shelf_x_m": 0.395,
+          "reason": "not detected in any frame (no YOLO detection covered its predicted interval)",
+          "evidence_frames": [
+            "frame-0-pan-left.jpg",
+            "frame-1-pan-centre.jpg",
+            "frame-2-pan-right.jpg"
+          ],
+          "evidence_frames_dir": "slice2-frames-aisle-3-shelf-b-20261201T042127Z"
+        },
+        {
+          "carton_id": "C-003",
+          "sku": "SKU-A",
+          "level": 1,
+          "zone": "left",
+          "shelf_x_m": 0.65,
+          "reason": "not detected in any frame (no YOLO detection covered its predicted interval)",
+          "evidence_frames": [
+            "frame-0-pan-left.jpg",
+            "frame-1-pan-centre.jpg",
+            "frame-2-pan-right.jpg"
+          ],
+          "evidence_frames_dir": "slice2-frames-aisle-3-shelf-b-20261201T042127Z"
+        },
+        {
+          "carton_id": "C-004",
+          "sku": "SKU-A",
+          "level": 1,
+          "zone": "left",
+          "shelf_x_m": 0.905,
+          "reason": "not detected in any frame (no YOLO detection covered its predicted interval)",
+          "evidence_frames": [
+            "frame-0-pan-left.jpg",
+            "frame-1-pan-centre.jpg",
+            "frame-2-pan-right.jpg"
+          ],
+          "evidence_frames_dir": "slice2-frames-aisle-3-shelf-b-20261201T042127Z"
+        },
+        {
+          "carton_id": "C-005",
+          "sku": "SKU-A",
+          "level": 1,
+          "zone": "centre",
+          "shelf_x_m": 1.16,
+          "reason": "not detected in any frame (no YOLO detection covered its predicted interval)",
+          "evidence_frames": [
+            "frame-0-pan-left.jpg",
+            "frame-1-pan-centre.jpg",
+            "frame-2-pan-right.jpg"
+          ],
+          "evidence_frames_dir": "slice2-frames-aisle-3-shelf-b-20261201T042127Z"
+        },
+        {
+          "carton_id": "C-006",
+          "sku": "SKU-B",
+          "level": 1,
+          "zone": "centre",
+          "shelf_x_m": 1.439,
+          "reason": "not detected in any frame (no YOLO detection covered its predicted interval)",
+          "evidence_frames": [
+            "frame-0-pan-left.jpg",
+            "frame-1-pan-centre.jpg",
+            "frame-2-pan-right.jpg"
+          ],
+          "evidence_frames_dir": "slice2-frames-aisle-3-shelf-b-20261201T042127Z"
+        },
+        {
+          "carton_id": "C-007",
+          "sku": "SKU-B",
+          "level": 1,
+          "zone": "centre",
+          "shelf_x_m": 1.742,
+          "reason": "not detected in any frame (no YOLO detection covered its predicted interval)",
+          "evidence_frames": [
+            "frame-0-pan-left.jpg",
+            "frame-1-pan-centre.jpg",
+            "frame-2-pan-right.jpg"
+          ],
+          "evidence_frames_dir": "slice2-frames-aisle-3-shelf-b-20261201T042127Z"
+        },
+        {
+          "carton_id": "C-008",
+          "sku": "SKU-C",
+          "level": 1,
+          "zone": "right",
+          "shelf_x_m": 2.069,
+          "reason": "not detected in any frame (no YOLO detection covered its predicted interval)",
+          "evidence_frames": [
+            "frame-0-pan-left.jpg",
+            "frame-1-pan-centre.jpg",
+            "frame-2-pan-right.jpg"
+          ],
+          "evidence_frames_dir": "slice2-frames-aisle-3-shelf-b-20261201T042127Z"
+        },
+        {
+          "carton_id": "C-011",
+          "sku": "SKU-A",
+          "level": 2,
+          "zone": "left",
+          "shelf_x_m": 0.65,
+          "reason": "not detected in any frame (no YOLO detection covered its predicted interval)",
+          "evidence_frames": [
+            "frame-0-pan-left.jpg",
+            "frame-1-pan-centre.jpg",
+            "frame-2-pan-right.jpg"
+          ],
+          "evidence_frames_dir": "slice2-frames-aisle-3-shelf-b-20261201T042127Z"
+        },
+        {
+          "carton_id": "C-015",
+          "sku": "SKU-B",
+          "level": 2,
+          "zone": "centre",
+          "shelf_x_m": 1.838,
+          "reason": "not detected in any frame (no YOLO detection covered its predicted interval)",
+          "evidence_frames": [
+            "frame-0-pan-left.jpg",
+            "frame-1-pan-centre.jpg",
+            "frame-2-pan-right.jpg"
+          ],
+          "evidence_frames_dir": "slice2-frames-aisle-3-shelf-b-20261201T042127Z"
+        }
+      ],
+      "finished_at": "20261201T042208Z"
+    },
+    {
+      "layout_id": "aisle-3-shelf-c",
+      "started_at_utc": "20261201T042208Z",
+      "scene_built": true,
+      "status": "error",
+      "stage": "count",
+      "error": "CyberwaveError('Failed to start simulation for environment 3671e063-cbd1-4375-9c2e-f900a3ce28eb: Mujoco simulation is not enabled for: C-008, C-015. (HTTP 400)')"
+    },
+    {
+      "layout_id": "aisle-4-shelf-a",
+      "started_at_utc": "20261201T042246Z",
+      "scene_built": true,
+      "status": "error",
+      "stage": "count",
+      "error": "CyberwaveError('Failed to start simulation for environment 503f9423-0932-4d40-9f6b-d0937c1235cc: Mujoco simulation is not enabled for: C-008, C-016, C-007, C-015. (HTTP 400)')"
+    },
+    {
+      "layout_id": "aisle-5-shelf-a",
+      "started_at_utc": "20261201T042326Z",
+      "scene_built": true,
+      "status": "error",
+      "stage": "count",
+      "error": "CyberwaveError('Failed to start simulation for environment 2569a8c8-c0c9-4999-b6b2-a432285e6313: Mujoco simulation is not enabled for: C-006, C-007, C-012, C-013, C-014. (HTTP 400)')"
+    }
+  ]
+}

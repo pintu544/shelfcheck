@@ -1,0 +1,87 @@
+{
+  "script": "robot/compare.py",
+  "layout_id": "aisle-5-shelf-a",
+  "started_at_utc": "20261201T043904Z",
+  "count_evidence": "slice2-count-aisle-5-shelf-a-20261201T043822Z.json",
+  "environment_uuid": "88bd9d49-ff4d-46b6-8d17-435f097dc64e",
+  "compare_table": [
+    {
+      "sku": "SKU-A",
+      "expected": 4,
+      "counted": 4,
+      "variance": 0,
+      "status": "match"
+    },
+    {
+      "sku": "SKU-B",
+      "expected": 3,
+      "counted": 2,
+      "variance": -1,
+      "status": "short"
+    },
+    {
+      "sku": "SKU-C",
+      "expected": 2,
+      "counted": 2,
+      "variance": 0,
+      "status": "match"
+    },
+    {
+      "sku": "SKU-D",
+      "expected": 2,
+      "counted": 1,
+      "variance": -1,
+      "status": "short"
+    },
+    {
+      "sku": "SKU-E",
+      "expected": 2,
+      "counted": 2,
+      "variance": 0,
+      "status": "match"
+    },
+    {
+      "sku": "SKU-F",
+      "expected": 1,
+      "counted": 1,
+      "variance": 0,
+      "status": "match"
+    }
+  ],
+  "expected_total": 14,
+  "counted_total": 12,
+  "variance_total": -2,
+  "exceptions": [
+    {
+      "carton_id": "C-004",
+      "sku": "SKU-B",
+      "level": 1,
+      "zone": "left",
+      "shelf_x_m": 0.977,
+      "reason": "not detected in any frame (no YOLO detection covered its predicted interval)",
+      "evidence_frames": [
+        "frame-0-pan-left.jpg",
+        "frame-1-pan-centre.jpg",
+        "frame-2-pan-right.jpg"
+      ],
+      "evidence_frames_dir": "slice2-frames-aisle-5-shelf-a-20261201T043822Z"
+    },
+    {
+      "carton_id": "C-006",
+      "sku": "SKU-D",
+      "level": 1,
+      "zone": "centre",
+      "shelf_x_m": 1.613,
+      "reason": "not detected in any frame (no YOLO detection covered its predicted interval)",
+      "evidence_frames": [
+        "frame-0-pan-left.jpg",
+        "frame-1-pan-centre.jpg",
+        "frame-2-pan-right.jpg"
+      ],
+      "evidence_frames_dir": "slice2-frames-aisle-5-shelf-a-20261201T043822Z"
+    }
+  ],
+  "exception_count": 2,
+  "status": "FAIL",
+  "frames_dir": "slice2-frames-aisle-5-shelf-a-20261201T043822Z"
+}

@@ -1,0 +1,37 @@
+{
+  "script": "robot/compare.py",
+  "layout_id": "aisle-3-shelf-a",
+  "started_at_utc": "20261201T042049Z",
+  "count_evidence": "slice2-count-aisle-3-shelf-a-20261201T041957Z.json",
+  "environment_uuid": "e750ffbf-25e7-4121-ad3e-021e75c13bec",
+  "compare_table": [
+    {
+      "sku": "SKU-A",
+      "expected": 6,
+      "counted": 6,
+      "variance": 0,
+      "status": "match"
+    },
+    {
+      "sku": "SKU-B",
+      "expected": 4,
+      "counted": 4,
+      "variance": 0,
+      "status": "match"
+    },
+    {
+      "sku": "SKU-C",
+      "expected": 2,
+      "counted": 2,
+      "variance": 0,
+      "status": "match"
+    }
+  ],
+  "expected_total": 12,
+  "counted_total": 12,
+  "variance_total": 0,
+  "exceptions": [],
+  "exception_count": 0,
+  "status": "PASS",
+  "frames_dir": "slice2-frames-aisle-3-shelf-a-20261201T041957Z"
+}

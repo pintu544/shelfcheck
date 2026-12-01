@@ -81,6 +81,74 @@ frame 1 (pan-centre): 15 detections, 12/12;
 frame 2 (pan-right): 15 detections, 12/12.
 Counted SKU-A 6 / SKU-B 4 / SKU-C 2 = expected. **EXACT.**
 
+## Accuracy harness — two runs, both 1/5 = 20% (BELOW the 90% target)
+
+`robot/accuracy.py` (T-2.5) runs all 5 layouts end-to-end.
+
+**Run 1** (`docs/slice2-accuracy-20261201T041927Z.json`): 1/5 exact.
+shelf-a exact (12/12); shelf-b mismatch (8/18 — level 1 entirely
+missed); shelf-c / shelf-4a / shelf-5a ERROR — the sim refused to
+start (`Mujoco simulation is not enabled for: C-008, C-015…`, HTTP
+400). Root cause: the `generic-box` asset is Playground-only (see
+"Asset change" in `docs/slice2-layouts.md`). Fixed by moving D/E/F
+to `open-carton-box`; the 3 scenes were rebuilt.
+
+**Run 2** (`docs/slice2-accuracy-20261201T043248Z.json`): 1/5 exact.
+shelf-a exact (12/12); shelf-b 6/18; shelf-c 11/15; shelf-4a 15/16;
+shelf-5a 12/14. Total 56/75 cartons counted. Misses: 19 cartons, of
+which 14 are level 1 and 5 are level 2 — the lower row is the
+systematic gap (shelf-b missed all 8 of its level-1 cartons; shelf-c
+missed 4/7; shelf-5a missed 2/7; shelf-4a missed 1, and it was level
+2). Detection is also nondeterministic run to run: shelf-b counted
+8/18 in run 1 and 6/18 in run 2, and re-running YOLO on a saved JPEG
+frame gives 2 boxes where the live run gave 6 — the lower-row
+confidences hover at ~0.04-0.06, so tiny pixel changes flip them.
+
+## Fixes attempted for the lower row (all documented, none sufficient)
+
+- **Threshold:** 0.25 -> 0.05 (best); 0.03 tested — same boxes. The
+  model does not fire on the lower row at all, so the threshold is
+  not the binding constraint.
+- **Class prompt:** single "cardboard carton" -> 5-prompt multi-class
+  (helped on the upper row). No further prompt variant tried — the
+  prompts already cover box/carton/open-box synonyms.
+- **Scene spacing / colour:** brown shelf -> light-grey boards (the
+  biggest win: 0-4 -> 15-18 raw boxes). Wider carton gaps are NOT
+  possible on the dense layouts: shelf-b level 2 is already at the
+  packing limit (10 cartons, ~0.015 m gaps, shelf 3.04 m).
+- **Camera poses:** high (z=1.3), count (z=1.15), mid (z=0.9), low
+  (z=0.7 / 0.6 / 0.55 / 0.5), near (y=-1.8/-1.9/-2.0), far (y=-2.6),
+  per-level head-on — the count pose (0,-2.2,1.15) yaw=90 is best;
+  the low pose (0,-2.2,0.55) found 1 box on shelf-b. No pose fixes
+  the lower row.
+- **Model:** YOLOE-11m and YOLO26m are worse than YOLOE-11s; the
+  platform-hosted cloud YOLOE is the same weights and also finds 0.
+- **Asset:** generic-box -> open-carton-box (unblocked 3 layouts'
+  sims; detection unchanged).
+- **Matcher:** coverage matching (not order-pairing) — made shelf-a
+  exact and prevents one miss from cascading into wrong SKUs, but
+  it cannot count a carton YOLO never fires on.
+
+## Conclusion (honest, not fitted)
+
+The YOLO count loop is **exact on the sparse layout (shelf-a, 12/12)
+and unreliable on dense layouts**: measured accuracy 20% (1/5) in two
+harness runs, against a 90% target. The claim is NOT adjusted — the
+number is what the harness measured. The residual blocker is YOLO's
+domain gap on the lower (shadowed) row of dense shelves: a
+photo-trained detector at conf ~0.05 does not fire reliably on
+flat-shaded synthetic cartons in shadow, at any tested pose,
+threshold or prompt.
+
+Candidate follow-ups (NOT attempted in Slice 2 — need a decision):
+(a) fine-tune YOLO on sim renders with auto-labels projected from
+the fixture (the honest YOLO fix; needs the camera projection
+calibrated and ~50-100 labelled frames); (b) a classical-CV
+detector for the lower row (colour/edge segmentation on this
+controlled scene — deterministic, but a method change from YOLO);
+(c) a wider shelf (4 bays) so dense layouts have real gaps — a
+fixture + scene redesign, not a tweak.
+
 ## Open risks
 
 - The map (`216.2`, `317.8`, band split `256`) is calibrated for the

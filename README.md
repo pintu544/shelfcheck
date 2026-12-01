@@ -54,3 +54,11 @@ program bar is shipping a working automation.
 Slice 1 done (first arm moving in Playground, 1 Dec 2026). Slice 2 in
 progress: scene decision recorded — code-defined scene, not the Studio
 environment assistant (see `docs/slice2-scene-decision.md`).
+
+Slice 2 status (1 Dec 2026): 5 seeded layouts + scene builds done;
+YOLO count loop exact on the sparse layout (aisle-3-shelf-a, 12/12)
+but **accuracy 1/5 = 20% across the harness — BELOW the 90% target**
+(see `docs/slice2-accuracy.md`). The lower (shadowed) row of dense
+shelves is what YOLO misses; fixes attempted are in
+`docs/slice2-yolo-detection.md`. The claim is not adjusted — 20% is
+what the harness measured.
