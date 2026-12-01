@@ -14,7 +14,7 @@ Spec pack (GRILL → SPEC → DESIGN → TASKS) approved by Pintu on 30 Nov
 
 | Slice | When | Scope |
 |---|---|---|
-| 1 | 1–3 Dec 2026 | Account + first arm moving (deliberately light — FloNeo first day) |
+| 1 | 1–3 Dec 2026 | Account + first arm moving (deliberately light) |
 | 2 | 4–8 Dec 2026 | Shelf scene + YOLO count loop; 5 seeded layouts, accuracy harness |
 | — | 9–14 Dec 2026 | **Pause** — AI BuildFest (9–12 Dec) + BUILD 2036 finale, Indore (14 Dec) |
 | 3 | 15–22 Dec 2026 | Dashboard + approval flow + demo video |

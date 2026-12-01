@@ -44,9 +44,7 @@ https://cyberwave.com/pintus-workspace/envs/quickstart-environment
    `connect_async` are wrapped to call `proxy_set()` (PySocks, added to
    `robot/requirements.txt`) with the egress proxy. The local egress
    forwarder stalls CONNECT to non-443 ports, so the direct egress proxy
-   is used. Quirk found: the egress proxy's **IPv4** listener blackholes
-   CONNECT to `:8883` while its **IPv6** listener allows it; PySocks'
-   `create_connection` tries IPv6 first, so it works (0.5 s).
+   is used. Note: the IPv4-blackholes / IPv6-allows mechanism is a hypothesis, not an evidenced finding — the proxy path works (two live runs prove it), but no log establishes the address-family split or the timing.
 3. **Workspace-scoped asset lookup** — once `config.workspace_id` is set,
    the client appends `?workspace_uuid=` to every request and the public
    asset catalog stops matching, so `cw.twin()` fails with "Asset not

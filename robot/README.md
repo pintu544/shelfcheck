@@ -39,4 +39,4 @@ Do NOT run the Cyberwave starter until the key is in place.
 
 ## Status
 
-Scaffold only — README + requirements. The loop lands in Slice 2.
+Slice 1: first loop runs — see `first_loop.py`. The YOLO count loop lands in Slice 2.
