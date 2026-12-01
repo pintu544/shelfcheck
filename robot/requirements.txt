@@ -1,6 +1,9 @@
 # ShelfCheck robot loop — Python 3.10+
-# Versions are pinned in Slice 2, once the loop runs against the live SDK.
-cyberwave
+# Pinned in Slice 2 (L-2): the loop reaches into private SDK surface
+# (first_loop.py _apply_env_proxy rebuilds cw._api_client.rest_client)
+# and monkey-patches paho, so the versions the loop ran against are locked.
+cyberwave==0.7.6
+paho-mqtt==2.2.0
 fastapi
 uvicorn[standard]
 # Needed by paho-mqtt's proxy_set(): MQTT reaches the broker through the

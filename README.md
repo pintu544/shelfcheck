@@ -51,4 +51,6 @@ program bar is shipping a working automation.
 
 ## Status
 
-Scaffold only (T-0.1 + T-1.2). Slice 1 starts 1 Dec 2026.
+Slice 1 done (first arm moving in Playground, 1 Dec 2026). Slice 2 in
+progress: scene decision recorded — code-defined scene, not the Studio
+environment assistant (see `docs/slice2-scene-decision.md`).
