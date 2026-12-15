@@ -39,7 +39,7 @@ robot is involved.
 | 2 | 4–8 Dec 2026 | Shelf scene + YOLO count loop; 5 seeded layouts, accuracy harness |
 | — | 9–14 Dec 2026 | **Pause** — AI BuildFest + BUILD 2036 finale in Indore |
 | 3 | 15–22 Dec 2026 | Dashboard + approval flow + demo video |
-| 4 | 23–31 Dec 2026 | Buffer + submit (filing target 30 Dec) |
+| 4 | 23–31 Dec 2026 | Buffer + submit (filing target 29 Dec) |
 
 **Submission deadline: 31 December 2026.**
 
@@ -49,11 +49,23 @@ Demo video (≤2 min, real sim + real dashboard) + this public repo +
 Discord `#show-your-build` post link. Top 10 projects win $250; the
 program bar is shipping a working automation.
 
+- **Live dashboard:** https://shelfcheck.tech
+- **Voiced demo:** [`docs/shelfcheck-demo-voiced.mp4`](docs/shelfcheck-demo-voiced.mp4)
+  (60.9 s, script in `docs/shelfcheck-demo-voiced-script.md`)
+- **Discord post:** https://discord.com/channels/1442924068218081466/1565824190039326922/threads/1581336579408928930
+  (`#show-your-build`, 12 Dec 2026)
+
+Filing target: **29 December 2026** (hard deadline 31 December 2026).
+
 ## Status
 
-Slice 1 done (first arm moving in Playground, 1 Dec 2026). Slice 2 in
-progress: scene decision recorded — code-defined scene, not the Studio
-environment assistant (see `docs/slice2-scene-decision.md`).
+All slices built. Slice 1 done (first arm moving in Playground, 1 Dec
+2026). Slice 2 done: code-defined scene, not the Studio environment
+assistant (see `docs/slice2-scene-decision.md`), accuracy harness
+passing (below). Slice 3 done: dashboard with compare table, approval
+flow and honest accuracy panel, live at https://shelfcheck.tech, plus
+the voiced demo video above. Discord `#show-your-build` post live
+since 12 Dec 2026. Remaining: file the submission by 29 Dec 2026.
 
 Slice 2 status (1 Dec 2026): **accuracy 5/5 = 100% across the harness
 — TARGET MET (≥90%)**, after the T-2.7 wider 4-bay shelf redesign
