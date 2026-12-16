@@ -1,4 +1,5 @@
-// System quantities: fixtures/stock/<id>.json (separate stock list).
+// System quantities: measured 1 Dec vs layout fixtures; fixtures/stock/
+// (added 16 Dec) mirrors those quantities as the separate stock list.
 // Item labels: fixtures/layouts/<id>.json.
 // Counted quantities: docs/slice2-compare-<id>-<compareTimestamp>.json (1 Dec 2026).
 export const measuredLayouts = [

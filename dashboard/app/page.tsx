@@ -123,7 +123,7 @@ function CompareTable({ layout, onSelect }: { layout: Layout; onSelect: (layout:
         <summary>
           Compare record · <time className="mono" dateTime={compareTime}>{compareTime} UTC</time>
         </summary>
-        <p>System quantities from separate stock list <code>fixtures/stock/{layout.id}.json</code> (independent of shelf-building fixture).</p>
+        <p>System quantities measured 1 Dec vs layout fixture; <code>fixtures/stock/{layout.id}.json</code> (added 16 Dec) now holds them as the separate stock list.</p>
         <p>Counts from <code>docs/slice2-compare-{layout.id}-{layout.compareTimestamp}.json</code>.</p>
       </details>
     </section>
@@ -246,10 +246,10 @@ function StockScenarios() {
     <section className="panel" id="scenarios">
       <div className="section-bar"><h2>Stock mismatch cases</h2><span className="pill pill-neutral">Separate stock list</span></div>
       <div className="exception-body">
-        <p>Expected stock comes from <code>fixtures/stock/aisle-3-shelf-a.json</code>, separate from the shelf-building fixture — so real mismatches can happen. Pick a case, then approve or reject the correction.</p>
+        <p>Synthetic scripted cases: expected stock from <code>fixtures/stock/aisle-3-shelf-a.json</code> (separate from shelf-building fixture), counted values scripted in <code>fixtures/scenarios/</code> — not robot-counted. Compare logic unit-tested. Pick a case, then approve or reject (demo decision, nothing written).</p>
         <div className="demo-actions">
           {stockScenarios.map((sc) => (
-            <button key={sc.id} type="button" onClick={() => { setSel(sc); setDecision(""); }}>{sc.label}</button>
+            <button key={sc.id} type="button" aria-pressed={sel.id===sc.id} onClick={() => { setSel(sc); setDecision(""); }}>{sc.label}</button>
           ))}
         </div>
         <h3>{sel.label} — {sel.note}</h3>
@@ -257,8 +257,8 @@ function StockScenarios() {
         <tbody>{sel.rows.map((r) => (<tr key={r.sku}><th className="mono">{r.sku}</th><td className="qty mono">{r.expected}</td><td className="qty mono">{r.counted}</td><td className="qty mono">{r.counted - r.expected}</td></tr>))}</tbody></table>
         <div className="demo-actions">
           <span role="status" className="pill pill-neutral">{decision || "Pending human decision"}</span>
-          <button type="button" onClick={() => setDecision("Approved — stock record corrected")}>Approve correction</button>
-          <button type="button" onClick={() => setDecision("Rejected — stock record unchanged, recount queued")}>Reject</button>
+          <button type="button" onClick={() => setDecision("Approved (demo — no stock record written)")}>Approve correction</button>
+          <button type="button" onClick={() => setDecision("Rejected (demo — stock unchanged, no recount queued)")}>Reject</button>
         </div>
       </div>
     </section>

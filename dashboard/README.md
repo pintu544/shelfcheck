@@ -31,9 +31,8 @@ It shows the centre sweep of that measured Aisle 3 Shelf A run.
 ## Live and demo operation
 
 - **Run audit** posts the selected layout to `/api/audit`. The route forwards
-  `{ "layout_id": "..." }` to `http://127.0.0.1:8000/scan` with a 2.5-second
-  timeout and reports the confirmed run ID or error. The robot HTTP service
-  must run on the same host as Next.js. This checkout contains the robot
+  `{ "layout_id": "..." }` to `ROBOT_SCAN_URL` env (loopback/private
+  rejected; unset = honest 503 offline) with a 2.5-second timeout. This checkout contains the robot
   scripts and the API spec, with the HTTP service still pending. The dashboard
   keeps showing measured counts and the recorded camera frame while live
   telemetry is unavailable.

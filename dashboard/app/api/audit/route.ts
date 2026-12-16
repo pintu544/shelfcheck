@@ -24,6 +24,12 @@ export async function POST(request: Request) {
   }
 
   if (!scanUrl) return errorResponse(offlineMessage, 503);
+  try {
+    const u = new URL(scanUrl);
+    const h = u.hostname.toLowerCase();
+    const priv = h==="localhost"||h==="::1"||h.startsWith("127.")||h.startsWith("10.")||h.startsWith("192.168.")||/^172\.(1[6-9]|2\d|3[01])\./.test(h);
+    if (!/^https?:$/.test(u.protocol) || priv) return errorResponse(offlineMessage, 503);
+  } catch { return errorResponse(offlineMessage, 503); }
   const signal = AbortSignal.timeout(timeoutMs);
   let scan: Response;
   try {
@@ -36,7 +42,7 @@ export async function POST(request: Request) {
       signal,
     });
   } catch {
-    return errorResponse(offlineMessage, 503);
+    return errorResponse(signal.aborted ? "Robot loop timed out (2.5s) — measured run still shown." : offlineMessage, 503);
   }
 
   if (scan.status === 409) {

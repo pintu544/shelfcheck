@@ -10,11 +10,10 @@ Input: a count evidence JSON produced by robot/count_loop.py
 Output: timestamped JSON in docs/ (never overwrites committed
 evidence, L-1).
 
-A layout is PASS only when counted == expected for every SKU. With
-the coverage matcher (count_loop.py) counted can never exceed expected
-(a carton is either covered or not), so an "over" variance would mean
-the count JSON itself is inconsistent — it is still reported, not
-silently dropped.
+A layout is PASS only when counted == expected (separate stock list,
+fixtures/stock/ or --stock) for every SKU. Short = missing or detector
+miss (indistinguishable from counts alone); over = extra carton vs
+stock; balanced short+over = swapped; unbalanced = mixed.
 
 Usage:
     robot/.venv/bin/python robot/compare.py --layout aisle-3-shelf-a
@@ -56,13 +55,17 @@ def compare_counts(expected: dict, counted: dict) -> dict:
         table.append({"sku":sku,"expected":exp,"counted":got,"variance":var,
                       "status":"match" if var==0 else ("short" if var<0 else "over")})
     short=[r for r in table if r["variance"]<0]; over=[r for r in table if r["variance"]>0]
-    kind="match" if not short and not over else ("swapped" if short and over else ("missing" if short else "extra"))
+    balanced = short and over and sum(-r["variance"] for r in short)==sum(r["variance"] for r in over)
+    kind="match" if not short and not over else ("swapped" if balanced else ("mixed" if short and over else ("missing" if short else "extra")))
     return {"table":table,"kind":kind,"exceptions":[r for r in table if r["variance"]!=0]}
 
 def load_stock(layout_id: str, stock_path: str = None) -> dict:
     path=stock_path or os.path.join(REPO,"fixtures","stock",f"{layout_id}.json")
-    with open(path,encoding="utf-8") as f: data=json.load(f)
-    return {k:int(v) for k,v in data["stock"].items()}
+    try:
+        with open(path,encoding="utf-8") as f: data=json.load(f)
+        return {k:int(v) for k,v in data["stock"].items()}
+    except (OSError, KeyError, TypeError, ValueError) as e:
+        raise SystemExit(f"stock list unreadable: {path} ({e})")
 
 def compare_layout(layout_id: str, count_path: str, stock_path: str = None) -> dict:
     started = ts()
@@ -81,7 +84,7 @@ def compare_layout(layout_id: str, count_path: str, stock_path: str = None) -> d
     # Expected stock comes from the SEPARATE stock list, not the
     # shelf-building fixture, so real mismatches can occur.
     expected = load_stock(layout_id, stock_path)
-    counted = dict(count.get("counted") or {})
+    counted = {k:int(v) for k,v in (count.get("counted") or {}).items()}
     seen = set(count.get("cartons_seen") or [])
     all_ids = {c["id"] for c in data["cartons"]}
     missed_ids = sorted(all_ids - seen)
@@ -113,7 +116,12 @@ def compare_layout(layout_id: str, count_path: str, stock_path: str = None) -> d
             "evidence_frames_dir": frames_dirname,
         })
 
-    exact = counted == expected and not missed_ids
+    for row in cmp_result["exceptions"]:
+        exceptions.append({"sku":row["sku"],"expected":row["expected"],
+            "counted":row["counted"],"variance":row["variance"],
+            "reason":"stock variance vs separate stock list (short may be missing carton or detector miss)",
+            "evidence_frames":frame_files,"evidence_frames_dir":frames_dirname})
+    exact = cmp_result["kind"]=="match" and not missed_ids
     result = {
         "script": "robot/compare.py",
         "layout_id": layout_id,
@@ -127,7 +135,7 @@ def compare_layout(layout_id: str, count_path: str, stock_path: str = None) -> d
         "exceptions": exceptions,
         "exception_count": len(exceptions),
         "mismatch_kind": cmp_result["kind"],
-        "stock_source": "fixtures/stock/" + layout_id + ".json (separate stock list)",
+        "stock_source": (stock_path or f"fixtures/stock/{layout_id}.json") + " (separate stock list)",
         "status": "PASS" if exact else "FAIL",
         "frames_dir": frames_dirname,
     }

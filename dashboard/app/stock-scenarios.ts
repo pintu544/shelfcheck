@@ -1,5 +1,6 @@
-// Separate stock list (fixtures/stock/aisle-3-shelf-a.json) vs counted.
-// Real mismatch cases requested in Cyberwave feedback 16 Dec 2026.
+// Synthetic scripted test cases (copies of fixtures/scenarios/*.json,
+// expected = fixtures/stock/aisle-3-shelf-a.json). Not robot-counted;
+// compare.py logic is unit-tested in robot/test_compare.py.
 export const stockScenarios = [
   { id:"missing", label:"Missing carton", note:"One SKU-A carton missing from shelf", rows:[
     {sku:"SKU-A",expected:6,counted:5},{sku:"SKU-B",expected:4,counted:4},{sku:"SKU-C",expected:2,counted:2}]},

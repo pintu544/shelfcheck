@@ -25,13 +25,14 @@ robot is involved.
 ## Layout
 
 - `robot/` — Python 3.10+ robot loop (Cyberwave SDK, YOLO counting,
-  compare engine, local FastAPI; hosted dashboard calls it only via `ROBOT_SCAN_URL` env (unset = honest offline, never 127.0.0.1 from hosted site)).
+  compare engine, local FastAPI; hosted dashboard calls it only via `ROBOT_SCAN_URL` env (unset = honest offline, never 127.0.0.1 from hosted site).
 - `dashboard/` — Next.js + TypeScript warehouse-ops dashboard (port 3000,
   deployed on Vercel).
 - `fixtures/layouts/` — seeded shelf layouts (shelf-building fixtures).
-- `fixtures/stock/` — separate stock list (system qty), independent of
-  the shelf fixture, so missing/extra/swapped mismatches can occur
-  (`fixtures/scenarios/`, tested in `robot/test_compare.py`).
+- `fixtures/stock/` — separate stock list (system qty). For measured
+  layouts it currently mirrors layout counts; missing/extra/swapped/
+  mixed mismatches are exercised via `fixtures/scenarios/` + `--stock`
+  (tested in `robot/test_compare.py`), not yet by a live robot run.
 - `docs/` — build notes and run records.
 
 ## Slice plan
@@ -53,7 +54,7 @@ Discord `#show-your-build` post link. Top 10 projects win $250; the
 program bar is shipping a working automation.
 
 - **Live dashboard:** https://shelfcheck.tech
-- **Mismatch demo (real dashboard recording):** [`docs/shelfcheck-mismatch-demo.mp4`](docs/shelfcheck-mismatch-demo.mp4) — missing carton approved, swapped carton rejected.
+- **Mismatch demo (real dashboard recording):** [`docs/shelfcheck-mismatch-demo.mp4`](docs/shelfcheck-mismatch-demo.mp4) — synthetic missing case approved, swapped case rejected (demo decisions, nothing written).
 - **Voiced demo:** [`docs/shelfcheck-demo-voiced.mp4`](docs/shelfcheck-demo-voiced.mp4)
   (60.9 s, script in `docs/shelfcheck-demo-voiced-script.md`)
 - **Discord post:** https://discord.com/channels/1442924068218081466/1565824190039326922/threads/1581336579408928930
