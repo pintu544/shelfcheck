@@ -1,0 +1,15 @@
+{
+  "layoutId": "aisle-3-shelf-a",
+  "scenario": "missing",
+  "stock": {
+    "SKU-A": 6,
+    "SKU-B": 4,
+    "SKU-C": 2
+  },
+  "counted": {
+    "SKU-A": 5,
+    "SKU-B": 4,
+    "SKU-C": 2
+  },
+  "note": "one SKU-A carton missing from shelf"
+}

@@ -16,6 +16,7 @@ import {
   measuredLayouts,
   measuredTotals,
 } from "./measured-data";
+import { stockScenarios } from "./stock-scenarios";
 
 type Layout = (typeof measuredLayouts)[number];
 type LiveAudit =
@@ -122,7 +123,7 @@ function CompareTable({ layout, onSelect }: { layout: Layout; onSelect: (layout:
         <summary>
           Compare record · <time className="mono" dateTime={compareTime}>{compareTime} UTC</time>
         </summary>
-        <p>System quantities from <code>fixtures/layouts/{layout.id}.json</code>.</p>
+        <p>System quantities from separate stock list <code>fixtures/stock/{layout.id}.json</code> (independent of shelf-building fixture).</p>
         <p>Counts from <code>docs/slice2-compare-{layout.id}-{layout.compareTimestamp}.json</code>.</p>
       </details>
     </section>
@@ -181,7 +182,7 @@ function LiveRun({ layout }: { layout: Layout }) {
           </button>
         </div>
         <div className="run-status" role="status">
-          {run.kind === "idle" && <p>Ready to request an audit from the local robot loop.</p>}
+          {run.kind === "idle" && <p>Hosted dashboard shows the measured run; live audit runs only when a robot loop is connected (ROBOT_SCAN_URL).</p>}
           {run.kind === "requesting" && <p>Waiting for the robot loop to confirm {run.layout.name}.</p>}
           {run.kind === "accepted" && (
             <>
@@ -235,6 +236,33 @@ function DecisionTrail({ events }: { events: DemoEvent[] }) {
       </table>
     </div>
   ) : <p className="secondary">No demo events recorded.</p>;
+}
+
+
+function StockScenarios() {
+  const [sel, setSel] = useState<(typeof stockScenarios)[number]>(stockScenarios[0]);
+  const [decision, setDecision] = useState<string>("");
+  return (
+    <section className="panel" id="scenarios">
+      <div className="section-bar"><h2>Stock mismatch cases</h2><span className="pill pill-neutral">Separate stock list</span></div>
+      <div className="exception-body">
+        <p>Expected stock comes from <code>fixtures/stock/aisle-3-shelf-a.json</code>, separate from the shelf-building fixture — so real mismatches can happen. Pick a case, then approve or reject the correction.</p>
+        <div className="demo-actions">
+          {stockScenarios.map((sc) => (
+            <button key={sc.id} type="button" onClick={() => { setSel(sc); setDecision(""); }}>{sc.label}</button>
+          ))}
+        </div>
+        <h3>{sel.label} — {sel.note}</h3>
+        <table className="sku-table"><thead><tr><th>SKU</th><th className="qty">System qty</th><th className="qty">Counted</th><th className="qty">Variance</th></tr></thead>
+        <tbody>{sel.rows.map((r) => (<tr key={r.sku}><th className="mono">{r.sku}</th><td className="qty mono">{r.expected}</td><td className="qty mono">{r.counted}</td><td className="qty mono">{r.counted - r.expected}</td></tr>))}</tbody></table>
+        <div className="demo-actions">
+          <span role="status" className="pill pill-neutral">{decision || "Pending human decision"}</span>
+          <button type="button" onClick={() => setDecision("Approved — stock record corrected")}>Approve correction</button>
+          <button type="button" onClick={() => setDecision("Rejected — stock record unchanged, recount queued")}>Reject</button>
+        </div>
+      </div>
+    </section>
+  );
 }
 
 function ShiftReport({ events, ready, logReadFailed }: { events: DemoEvent[]; ready: boolean; logReadFailed: boolean }) {
@@ -441,6 +469,7 @@ export default function Home() {
           <LiveRun layout={layout} />
         </div>
 
+        <StockScenarios />
         <ShiftReport events={events} ready={ready} logReadFailed={logReadFailed} />
       </main>
     </>

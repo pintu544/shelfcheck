@@ -1,0 +1,15 @@
+{
+  "layoutId": "aisle-3-shelf-a",
+  "scenario": "swapped",
+  "stock": {
+    "SKU-A": 6,
+    "SKU-B": 4,
+    "SKU-C": 2
+  },
+  "counted": {
+    "SKU-A": 5,
+    "SKU-B": 5,
+    "SKU-C": 2
+  },
+  "note": "SKU-A replaced by SKU-B (swap)"
+}

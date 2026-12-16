@@ -1,0 +1,10 @@
+{
+  "layoutId": "aisle-3-shelf-c",
+  "source": "separate stock list (system qty) \u2014 independent of shelf-building fixture",
+  "stock": {
+    "SKU-A": 6,
+    "SKU-B": 4,
+    "SKU-C": 3,
+    "SKU-D": 2
+  }
+}

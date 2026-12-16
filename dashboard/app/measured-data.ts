@@ -1,4 +1,5 @@
-// System quantities and item labels: fixtures/layouts/<id>.json.
+// System quantities: fixtures/stock/<id>.json (separate stock list).
+// Item labels: fixtures/layouts/<id>.json.
 // Counted quantities: docs/slice2-compare-<id>-<compareTimestamp>.json (1 Dec 2026).
 export const measuredLayouts = [
   {
@@ -82,4 +83,4 @@ export function formatCompareTime(timestamp: string) {
 }
 
 export const offlineMessage =
-  `Robot loop offline — start robot/ locally; showing last measured run (${measuredDate})`;
+  `Robot loop not connected to hosted dashboard — showing last measured run (${measuredDate}). Live audit needs ROBOT_SCAN_URL set to a reachable robot loop.`;

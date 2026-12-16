@@ -48,7 +48,23 @@ def latest_count_json(layout_id: str) -> str:
     return matches[-1]
 
 
-def compare_layout(layout_id: str, count_path: str) -> dict:
+def compare_counts(expected: dict, counted: dict) -> dict:
+    """Pure compare: separate stock list vs counted. Detects missing/extra/swapped."""
+    table=[]
+    for sku in sorted(set(expected)|set(counted)):
+        exp,got=int(expected.get(sku,0)),int(counted.get(sku,0)); var=got-exp
+        table.append({"sku":sku,"expected":exp,"counted":got,"variance":var,
+                      "status":"match" if var==0 else ("short" if var<0 else "over")})
+    short=[r for r in table if r["variance"]<0]; over=[r for r in table if r["variance"]>0]
+    kind="match" if not short and not over else ("swapped" if short and over else ("missing" if short else "extra"))
+    return {"table":table,"kind":kind,"exceptions":[r for r in table if r["variance"]!=0]}
+
+def load_stock(layout_id: str, stock_path: str = None) -> dict:
+    path=stock_path or os.path.join(REPO,"fixtures","stock",f"{layout_id}.json")
+    with open(path,encoding="utf-8") as f: data=json.load(f)
+    return {k:int(v) for k,v in data["stock"].items()}
+
+def compare_layout(layout_id: str, count_path: str, stock_path: str = None) -> dict:
     started = ts()
     fixture_path = os.path.join(REPO, "fixtures", "layouts",
                                 f"{layout_id}.json")
@@ -62,22 +78,16 @@ def compare_layout(layout_id: str, count_path: str) -> dict:
         raise SystemExit(f"count JSON is for layout {count.get('layout_id')}, "
                          f"not {layout_id}: {count_path}")
 
-    expected = {}
-    for carton in data["cartons"]:
-        expected[carton["sku"]] = expected.get(carton["sku"], 0) + 1
+    # Expected stock comes from the SEPARATE stock list, not the
+    # shelf-building fixture, so real mismatches can occur.
+    expected = load_stock(layout_id, stock_path)
     counted = dict(count.get("counted") or {})
     seen = set(count.get("cartons_seen") or [])
     all_ids = {c["id"] for c in data["cartons"]}
     missed_ids = sorted(all_ids - seen)
 
-    table = []
-    for sku in sorted(set(expected) | set(counted)):
-        exp = expected.get(sku, 0)
-        got = counted.get(sku, 0)
-        var = got - exp
-        status = "match" if var == 0 else ("short" if var < 0 else "over")
-        table.append({"sku": sku, "expected": exp, "counted": got,
-                      "variance": var, "status": status})
+    cmp_result = compare_counts(expected, counted)
+    table = cmp_result["table"]
 
     # Evidence frames: the count run's raw frames (one per waypoint).
     frames_dir = None
@@ -116,6 +126,8 @@ def compare_layout(layout_id: str, count_path: str) -> dict:
         "variance_total": sum(counted.values()) - sum(expected.values()),
         "exceptions": exceptions,
         "exception_count": len(exceptions),
+        "mismatch_kind": cmp_result["kind"],
+        "stock_source": "fixtures/stock/" + layout_id + ".json (separate stock list)",
         "status": "PASS" if exact else "FAIL",
         "frames_dir": frames_dirname,
     }
@@ -141,12 +153,13 @@ def compare_layout(layout_id: str, count_path: str) -> dict:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--layout", required=True)
+    ap.add_argument("--stock", default=None, help="stock list JSON (default fixtures/stock/<layout>.json)")
     ap.add_argument("--count", default=None,
                     help="count evidence JSON (default: latest for the layout)")
     args = ap.parse_args()
     count_path = args.count or latest_count_json(args.layout)
     print(f"[compare] using count evidence {os.path.basename(count_path)}")
-    result = compare_layout(args.layout, count_path)
+    result = compare_layout(args.layout, count_path, args.stock)
     return 0 if result["status"] == "PASS" else 1
 
 

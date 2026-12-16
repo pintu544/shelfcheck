@@ -2,7 +2,9 @@ import { measuredLayouts, offlineMessage } from "../../measured-data";
 
 export const runtime = "nodejs";
 
-const scanUrl = "http://127.0.0.1:8000/scan";
+// Hosted site must not call 127.0.0.1. Set ROBOT_SCAN_URL to a reachable
+// robot-loop endpoint; unset = honest offline (measured run shown).
+const scanUrl = process.env.ROBOT_SCAN_URL;
 const timeoutMs = 2500;
 
 function errorResponse(error: string, status: number) {
@@ -21,6 +23,7 @@ export async function POST(request: Request) {
     return errorResponse("Choose a valid shelf layout.", 400);
   }
 
+  if (!scanUrl) return errorResponse(offlineMessage, 503);
   const signal = AbortSignal.timeout(timeoutMs);
   let scan: Response;
   try {
