@@ -65,7 +65,7 @@ reported, exit 1. The validator is not a rubber stamp.
 
 ## 4-bay redesign — T-2.7 fix pass (1 Dec 2026)
 
-QA (T-2.6) measured accuracy 20% (1/5) vs the 90% target; Pintu
+QA (T-2.6) measured accuracy 20% (1/5) vs the 90% target; the maintainer
 chose the wider-shelf redesign over fine-tuning YOLO or a
 classical-CV detector. The shelf is now **4.04 m wide, 4 bays**
 (`shelf_array` bays 4 × bay_width 1.0 m; was 3 bays / 3.04 m), 2

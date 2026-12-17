@@ -12,7 +12,7 @@ headline target: **measured accuracy is 20% (1/5 layouts exact)
 against a 90% target**, reproduced exactly by my independent harness
 re-run. That is the single blocking finding (H-1). It is a capability
 gap, not a reporting failure: the builder documented the miss and did
-not adjust the claim. Closing Slice 2 needs Pintu's decision on the
+not adjust the claim. Closing Slice 2 needs the maintainer's decision on the
 follow-up, not a code fix from the builder.
 
 ## H-1 (High): accuracy 20% vs the 90% target — reproduced exactly
@@ -43,7 +43,7 @@ attempted (threshold, prompts, shelf colour, camera poses, bigger
 models, asset swap, coverage matcher) are fairly reported in
 `docs/slice2-yolo-detection.md` — see the review note below.
 
-Close-out for H-1 is Pintu's decision, one of: (a) fine-tune YOLO on
+Close-out for H-1 is the maintainer's decision, one of: (a) fine-tune YOLO on
 sim renders with auto-labels from the fixture (the doc's recommended
 honest fix); (b) a classical-CV detector for the lower row; (c) a
 wider-shelf fixture/scene redesign; (d) a spec amendment accepting a
@@ -154,7 +154,7 @@ QA re-run consumed roughly 25 minutes of sim time across 5 layouts.
 
 ## Slice 3 carry-overs
 
-1. H-1 decision (Pintu): fine-tune vs classical-CV vs wider shelf
+1. H-1 decision (the maintainer): fine-tune vs classical-CV vs wider shelf
    vs amended target. The dashboard must show the measured 20%.
 2. L-1: timestamp the accuracy summary (or stop regenerating it).
 3. L-2: skip evidence writes on reuse-only scene builds.

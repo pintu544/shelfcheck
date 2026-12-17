@@ -1,7 +1,7 @@
-# Slice 2 — T-2.7 fix pass: wider 4-bay shelf (Pintu's pick)
+# Slice 2 — T-2.7 fix pass: wider 4-bay shelf (the maintainer's pick)
 
 Date: **1 Dec 2026**. QA (T-2.6) measured accuracy **20% (1/5 layouts
-exact)** against the 90% target, reproduced carton for carton. Pintu
+exact)** against the 90% target, reproduced carton for carton. the maintainer
 chose option (c), the wider-shelf redesign, over (a) fine-tuning YOLO
 and (b) a classical-CV lower-row detector.
 

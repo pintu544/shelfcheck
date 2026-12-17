@@ -30,4 +30,4 @@ Verification (12 Dec 2026): ffprobe 60.9s, video 1280×720 H.264 30fps,
 audio AAC 48kHz mono 60.7s; loudness −16.25 LUFS integrated, true peak
 −1.30 dBTP, mean volume −16.4 dB (non-silent); frames extracted at 9s
 intervals confirm all 7 slides in order with honesty text intact.
-Not posted/uploaded/submitted anywhere — awaiting Pintu's approval.
+Not posted/uploaded/submitted anywhere — awaiting the maintainer's approval.

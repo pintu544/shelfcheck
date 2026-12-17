@@ -57,8 +57,8 @@ Re-ran `robot/.venv/bin/python robot/first_loop.py` 1 Dec 2026, start
 - **Close-out (either):**
   1. Capture a screenshot/clip from the Playground web view
      (https://cyberwave.com/pintus-workspace/envs/quickstart-environment)
-     into `docs/` — Pintu's step, ~2 min from his browser; or
-  2. Pintu approves amending the T-1.3 criterion to accept live joint
+     into `docs/` — the maintainer's step, ~2 min from his browser; or
+  2. the maintainer approves amending the T-1.3 criterion to accept live joint
      telemetry as the movement evidence, recorded as a spec update
      (not silently absorbed).
 
@@ -127,14 +127,14 @@ Re-ran `robot/.venv/bin/python robot/first_loop.py` 1 Dec 2026, start
 
 - **Severity: Low.**
 - `README.md:38` and `docs/build-notes.md:17` describe Slice 1 as
-  "deliberately light — FloNeo first day". Pintu dropped the FloNeo
+  "deliberately light — FloNeo first day". the maintainer dropped the FloNeo
   internship on 1 Dec 2026 and never joined, so the rationale is
   outdated (the light slice itself is unchanged).
 - **Fix:** one-line edit ("deliberately light") in both files.
 
 ## Verified clean (no finding)
 
-- **Commit `b98bda5`:** author Pintu Kumar
+- **Commit `b98bda5`:** author the maintainer
   <64580363+pintu544@users.noreply.github.com>; exactly the 4 claimed
   files (`docs/slice1-first-run.json`, `docs/slice1-first-run.md`,
   `robot/first_loop.py`, `robot/requirements.txt` — PySocks added with
@@ -164,7 +164,7 @@ Re-ran `robot/.venv/bin/python robot/first_loop.py` 1 Dec 2026, start
 
 ## Close-out checklist for Slice 1
 
-1. H-1: screenshot/clip into `docs/`, or Pintu-approved T-1.3 criterion
+1. H-1: screenshot/clip into `docs/`, or the maintainer-approved T-1.3 criterion
    amendment recorded in the spec.
 2. L-1–L-6 as noted (L-2's pin and L-1's timestamped evidence belong in
    Slice 2; the rest are one-line edits).

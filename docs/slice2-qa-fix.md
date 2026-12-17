@@ -7,7 +7,7 @@ tree clean at review start).
 ## Verdict: PASS — Slice 2 closes. 0 Critical, 0 High, 2 Lows
 
 The T-2.6 blocker (H-1: accuracy 20% vs the 90% target) is closed by the
-fix Pintu chose — option (c), the wider-shelf redesign — as measured, not
+fix the maintainer chose — option (c), the wider-shelf redesign — as measured, not
 as asserted: my independent harness re-run reproduces **5/5 exact = 100%**,
 75/75 cartons, zero misses. The trade-off is recorded honestly everywhere
 it matters (see below): the layouts got easier, the detector did not get

@@ -2,7 +2,7 @@
 
 ## Approval
 
-Spec pack (GRILL → SPEC → DESIGN → TASKS) approved by Pintu on 30 Nov
+Spec pack (GRILL → SPEC → DESIGN → TASKS) approved by the maintainer on 30 Nov
 2026, as written. Open questions took their recommended values:
 
 - 5 seeded layouts, each 12–24 cartons across 3–6 SKUs; accuracy target

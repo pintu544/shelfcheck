@@ -29,7 +29,7 @@ lift, `_3` elbow flex, `_4` wrist flex, `_5` wrist roll, `_6` gripper).
 
 ## Visual evidence — H-1 closed 1 Dec 2026
 
-Pintu captured the arm in the Playground web view from his phone and
+The maintainer captured the arm in the Playground web view from his phone and
 sent the shots at 08:13:59 and 08:14:12 IST 1 Dec 2026; both are filed
 here:
 
