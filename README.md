@@ -7,7 +7,10 @@ An SO-101 arm scans a simulated warehouse shelf, counts the cartons it
 sees, compares the count against the expected stock list, and flags
 mismatches on a live dashboard — with a human approve/reject step before
 any stock record is corrected. Everything runs in simulation; no physical
-robot is involved.
+robot is involved. The hosted dashboard at https://shelfcheck.tech shows
+the measured 1 Dec 2026 run — **Run audit** needs a reachable robot loop
+(`ROBOT_SCAN_URL`); without one it returns an honest offline 503 instead
+of fake results.
 
 ## How it works
 
@@ -25,15 +28,40 @@ robot is involved.
 ## Layout
 
 - `robot/` — Python 3.10+ robot loop (Cyberwave SDK, YOLO counting,
-  compare engine, local FastAPI; hosted dashboard calls it only via `ROBOT_SCAN_URL` env (unset = honest offline, never 127.0.0.1 from hosted site).
+  compare engine, local FastAPI). The hosted dashboard calls it only via
+  the `ROBOT_SCAN_URL` env var (unset = honest offline; never 127.0.0.1
+  from the hosted site).
 - `dashboard/` — Next.js + TypeScript warehouse-ops dashboard (port 3000,
   deployed on Vercel).
 - `fixtures/layouts/` — seeded shelf layouts (shelf-building fixtures).
 - `fixtures/stock/` — separate stock list (system qty). For measured
-  layouts it currently mirrors layout counts; missing/extra/swapped/
-  mixed mismatches are exercised via `fixtures/scenarios/` + `--stock`
-  (tested in `robot/test_compare.py`), not yet by a live robot run.
+  layouts it currently mirrors layout counts; missing/extra/swapped
+  mismatches are exercised via `fixtures/scenarios/` + `--stock`, and
+  mixed (unbalanced) via an inline case — all tested in
+  `robot/test_compare.py`, not yet by a live sim-robot run.
 - `docs/` — build notes and run records.
+
+## Run locally
+
+Dashboard (shows the measured 1 Dec 2026 run; live audit needs a reachable
+robot loop via `ROBOT_SCAN_URL`, otherwise it honestly reports offline):
+
+```bash
+cd dashboard
+npm install
+npx tsc --noEmit
+npm run dev   # http://localhost:3000 — check the port is free first
+```
+
+Compare-engine tests (separate stock list, missing/extra/swapped/mixed):
+
+```bash
+python3 -m unittest robot.test_compare -v   # from the repo root, 7 tests
+```
+
+Robot loop: see [`robot/README.md`](robot/README.md) (Python 3.10+ venv,
+`pip install -r requirements.txt`, Cyberwave API key in `robot/.env` —
+never committed).
 
 ## Slice plan
 
@@ -49,13 +77,16 @@ robot is involved.
 
 ## Submission
 
-Demo video (≤2 min, real sim + real dashboard) + this public repo +
-Discord `#show-your-build` post link. Top 10 projects win $250; the
-program bar is shipping a working automation.
+Demo videos + this public repo + Discord `#show-your-build` post link.
+Top 10 Simulation Track projects win $250. Note honestly: the voiced
+demo is a narrated walkthrough of the measured run, and the mismatch
+demo is a real dashboard recording of synthetic scripted cases — neither
+is a live sim-robot mismatch run, which has not happened yet.
 
 - **Live dashboard:** https://shelfcheck.tech
 - **Mismatch demo (real dashboard recording):** [`docs/shelfcheck-mismatch-demo.mp4`](docs/shelfcheck-mismatch-demo.mp4) — synthetic missing case approved, swapped case rejected (demo decisions, nothing written).
-- **Voiced demo:** [`docs/shelfcheck-demo-voiced.mp4`](docs/shelfcheck-demo-voiced.mp4)
+- **Voiced demo (narrated walkthrough of the measured 1 Dec run, not a
+  live mismatch run):** [`docs/shelfcheck-demo-voiced.mp4`](docs/shelfcheck-demo-voiced.mp4)
   (60.9 s, script in `docs/shelfcheck-demo-voiced-script.md`)
 - **Discord post:** https://discord.com/channels/1442924068218081466/1565824190039326922/threads/1581336579408928930
   (`#show-your-build`, 12 Dec 2026)
@@ -76,7 +107,13 @@ Slice 2 status (1 Dec 2026): **accuracy 5/5 = 100% across the harness
 — TARGET MET (≥90%)**, after the T-2.7 wider 4-bay shelf redesign
 (see `docs/slice2-accuracy-20261201T053622Z.md` and
 `docs/slice2-4bay-redesign.md`). Before the redesign the same harness
-measured 1/5 = 20% on the 3.04 m shelf (see `docs/slice2-accuracy.md`);
+measured 1/5 layouts = 20% (56/75 cartons counted; 19 missed, mostly
+lower row) on the 3.04 m shelf (see `docs/slice2-accuracy.md`);
 the redesign makes layouts easier to count (real gaps) — it is not a
 detector fix, and YOLO's lower-row weakness is unchanged. All 75
-cartons counted exactly (12/18/15/16/14 per layout, 0 misses).
+cartons counted exactly (12/18/15/16/14 per layout, 0 misses),
+reproduced in a second run (`docs/slice2-accuracy-20261201T054810Z.md`).
+
+Verified 17 Dec 2026: shelfcheck.tech 200, `/api/audit` honest 503
+offline, `python3 -m unittest robot.test_compare` 7/7, dashboard
+`npx tsc --noEmit` passes.
