@@ -1,0 +1,56 @@
+{
+  "script": "robot/compare.py",
+  "layout_id": "aisle-3-shelf-b-missing",
+  "started_at_utc": "20261217T073243Z",
+  "count_evidence": "slice2-count-aisle-3-shelf-b-missing-20261217T073100Z.json",
+  "environment_uuid": "4c36b73f-8057-4205-a48e-4fe185014cb1",
+  "compare_table": [
+    {
+      "sku": "SKU-A",
+      "expected": 8,
+      "counted": 7,
+      "variance": -1,
+      "status": "short"
+    },
+    {
+      "sku": "SKU-B",
+      "expected": 6,
+      "counted": 6,
+      "variance": 0,
+      "status": "match"
+    },
+    {
+      "sku": "SKU-C",
+      "expected": 4,
+      "counted": 4,
+      "variance": 0,
+      "status": "match"
+    }
+  ],
+  "expected_total": 18,
+  "counted_total": 17,
+  "variance_total": -1,
+  "exceptions": [
+    {
+      "sku": "SKU-A",
+      "expected": 8,
+      "counted": 7,
+      "variance": -1,
+      "reason": "stock variance vs separate stock list (short may be missing carton or detector miss)",
+      "evidence_frames": [
+        "frame-p0-0-pan-left.jpg",
+        "frame-p0-1-pan-centre.jpg",
+        "frame-p0-2-pan-right.jpg",
+        "frame-p1-0-pan-left.jpg",
+        "frame-p1-1-pan-centre.jpg",
+        "frame-p1-2-pan-right.jpg"
+      ],
+      "evidence_frames_dir": "slice2-frames-aisle-3-shelf-b-missing-20261217T073100Z"
+    }
+  ],
+  "exception_count": 1,
+  "mismatch_kind": "missing",
+  "stock_source": "fixtures/stock/aisle-3-shelf-b-missing.json (separate stock list)",
+  "status": "FAIL",
+  "frames_dir": "slice2-frames-aisle-3-shelf-b-missing-20261217T073100Z"
+}

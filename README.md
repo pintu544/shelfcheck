@@ -38,7 +38,8 @@ of fake results.
   layouts it currently mirrors layout counts; missing/extra/swapped
   mismatches are exercised via `fixtures/scenarios/` + `--stock`, and
   mixed (unbalanced) via an inline case — all tested in
-  `robot/test_compare.py`, not yet by a live sim-robot run.
+  `robot/test_compare.py`. A live sim-robot mismatch run on
+  17 Dec 2026 (below) seeded one SKU-A carton missing from Shelf B.
 - `docs/` — build notes and run records.
 
 ## Run locally
@@ -82,8 +83,15 @@ never committed).
 Demo videos + this public repo + Discord `#show-your-build` post link.
 Top 10 Simulation Track projects win $250. Note honestly: the voiced
 demo is a narrated walkthrough of the measured run, and the mismatch
-demo is a real dashboard recording of synthetic scripted cases — neither
-is a live sim-robot mismatch run, which has not happened yet.
+demo is a real dashboard recording of synthetic scripted cases. The
+live sim-robot mismatch run itself happened 17 Dec 2026: one SKU-A
+carton seeded missing from Shelf B (layout `aisle-3-shelf-b-missing`,
+17 cartons placed); the SO-101 sweep counted SKU-A 7 / SKU-B 6 /
+SKU-C 4 against a stock list of 8/6/4 and raised exactly one
+missing-carton (stock-variance −1) exception for human approval.
+Evidence: `docs/slice2-count-aisle-3-shelf-b-missing-20261217T073100Z.json`,
+`docs/slice2-compare-aisle-3-shelf-b-missing-20261217T073243Z.json`,
+frames in `docs/slice2-frames-aisle-3-shelf-b-missing-20261217T073100Z/`.
 
 - **Live dashboard:** https://shelfcheck.tech
 - **Mismatch demo (real dashboard recording):** [`docs/shelfcheck-mismatch-demo.mp4`](docs/shelfcheck-mismatch-demo.mp4) — synthetic missing case approved, swapped case rejected (demo decisions, nothing written).

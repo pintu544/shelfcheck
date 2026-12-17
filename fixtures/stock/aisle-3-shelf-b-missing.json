@@ -1,0 +1,9 @@
+{
+  "layoutId": "aisle-3-shelf-b-missing",
+  "source": "unchanged system record for the seeded-missing variant: original Shelf B quantities (SKU-A 8 / SKU-B 6 / SKU-C 4), independent of the variant shelf fixture which places SKU-A 7. Prepared 17 Dec 2026.",
+  "stock": {
+    "SKU-A": 8,
+    "SKU-B": 6,
+    "SKU-C": 4
+  }
+}
