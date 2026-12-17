@@ -87,8 +87,8 @@ demo is a real dashboard recording of synthetic scripted cases. The
 live sim-robot mismatch run itself happened 17 Dec 2026: one SKU-A
 carton seeded missing from Shelf B (layout `aisle-3-shelf-b-missing`,
 17 cartons placed); the SO-101 sweep counted SKU-A 7 / SKU-B 6 /
-SKU-C 4 against a stock list of 8/6/4 and raised exactly one
-missing-carton (stock-variance −1) exception for human approval.
+SKU-C 4 against a stock list of 8/6/4 and raised exactly one SKU-A
+stock-variance exception (−1) for human approval.
 Evidence: `docs/slice2-count-aisle-3-shelf-b-missing-20261217T073100Z.json`,
 `docs/slice2-compare-aisle-3-shelf-b-missing-20261217T073243Z.json`,
 frames in `docs/slice2-frames-aisle-3-shelf-b-missing-20261217T073100Z/`.
