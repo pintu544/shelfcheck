@@ -53,10 +53,12 @@ npx tsc --noEmit
 npm run dev   # http://localhost:3000 — check the port is free first
 ```
 
-Compare-engine tests (separate stock list, missing/extra/swapped/mixed):
+Compare-engine tests (separate stock list, missing/extra/swapped/mixed,
+plus full-path regression: discrepant stock list through `compare_layout`
+printing stock-variance exceptions without crashing):
 
 ```bash
-python3 -m unittest robot.test_compare -v   # from the repo root, 7 tests
+python3 -m unittest robot.test_compare -v   # from the repo root, 10 tests
 ```
 
 Robot loop: see [`robot/README.md`](robot/README.md) (Python 3.10+ venv,
@@ -115,5 +117,5 @@ cartons counted exactly (12/18/15/16/14 per layout, 0 misses),
 reproduced in a second run (`docs/slice2-accuracy-20261201T054810Z.md`).
 
 Verified 17 Dec 2026: shelfcheck.tech 200, `/api/audit` honest 503
-offline, `python3 -m unittest robot.test_compare` 7/7, dashboard
+offline, `python3 -m unittest robot.test_compare` 10/10, dashboard
 `npx tsc --noEmit` passes.

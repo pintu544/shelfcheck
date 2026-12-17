@@ -180,8 +180,10 @@ def main() -> int:
                          f"(stage: {r.get('stage', 'count/compare')}) — "
                          f"missed: {r.get('cartons_missed') or r.get('error')}")
             for exc in r.get("exceptions") or []:
-                lines.append(f"  - {exc['carton_id']} ({exc['sku']}, "
-                             f"L{exc['level']} {exc['zone']})")
+                # Exceptions are per-carton or per-SKU stock-variance;
+                # format_exception handles both (carton_id assumption
+                # crashed on the first real mismatch).
+                lines.append(f"  - {compare.format_exception(exc)}")
     lines.append("")
     lines.append(f"Detail: `docs/slice2-accuracy-{started}.json`.")
     # L-1: timestamped summary — never overwrite a committed summary.

@@ -59,6 +59,19 @@ def compare_counts(expected: dict, counted: dict) -> dict:
     kind="match" if not short and not over else ("swapped" if balanced else ("mixed" if short and over else ("missing" if short else "extra")))
     return {"table":table,"kind":kind,"exceptions":[r for r in table if r["variance"]!=0]}
 
+def format_exception(exc: dict) -> str:
+    """One-line summary of either exception kind compare_layout builds:
+    per-carton "not detected" entries (have carton_id/level/zone) and
+    per-SKU stock-variance entries (have expected/counted/variance).
+    Summary printing must handle both — assuming carton_id crashed the
+    first real mismatch run after the evidence JSON was written."""
+    if "carton_id" in exc:
+        return (f"{exc['carton_id']} ({exc['sku']}, "
+                f"L{exc['level']} {exc['zone']}): {exc['reason']}")
+    return (f"{exc['sku']} stock variance: expected {exc['expected']}, "
+            f"counted {exc['counted']}, variance {exc['variance']:+d}: "
+            f"{exc['reason']}")
+
 def load_stock(layout_id: str, stock_path: str = None) -> dict:
     path=stock_path or os.path.join(REPO,"fixtures","stock",f"{layout_id}.json")
     try:
@@ -151,8 +164,7 @@ def compare_layout(layout_id: str, count_path: str, stock_path: str = None) -> d
               f"counted {row['counted']}, variance {row['variance']} "
               f"({row['status']})")
     for exc in exceptions:
-        print(f"[compare]   EXCEPTION {exc['carton_id']} ({exc['sku']}, "
-              f"L{exc['level']} {exc['zone']}): {exc['reason']}")
+        print(f"[compare]   EXCEPTION {format_exception(exc)}")
     print(f"[compare] evidence written to {out_path}")
     result["evidence_path"] = out_path
     return result
